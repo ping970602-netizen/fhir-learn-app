@@ -1,0 +1,149 @@
+[
+  {
+    "termId": "term-emr",
+    "term": "EMR（電子病歷）",
+    "definition": "單一醫療院所內部，將病人病歷資料電子化保存的系統，通常只在該院所內使用，較少考慮與其他院所交換資料。",
+    "example": "某醫院用的門診病歷系統，只有該院醫護人員能查詢，轉院後前一家醫院的資料不會自動跟過去。",
+    "unlockedByLessonId": ["lesson-01"]
+  },
+  {
+    "termId": "term-ehr",
+    "term": "EHR（電子健康紀錄）",
+    "definition": "概念上比 EMR 更廣，強調病人在不同院所、不同照護場域累積的健康資料，能被整合、跨機構共享與查閱。",
+    "example": "理想情況下，病人在甲醫院做的檢查報告，乙醫院醫師也能透過 EHR 系統查到。",
+    "unlockedByLessonId": ["lesson-01"]
+  },
+  {
+    "termId": "term-interoperability",
+    "term": "Interoperability（互通性）",
+    "definition": "不同資訊系統之間不只能傳輸資料，雙方還要能正確解讀彼此資料的意義，包含技術層次（傳得過去）與語意層次（看得懂）。",
+    "example": "A 醫院系統寫入的「高血壓」代碼，B 醫院系統讀到後必須解讀成同一個意思，而不是誤判成別的診斷。",
+    "unlockedByLessonId": ["lesson-02"]
+  },
+  {
+    "termId": "term-hl7",
+    "term": "HL7",
+    "definition": "Health Level Seven，一個國際醫療資訊標準制定組織，自 1980 年代起陸續制定 HL7 v2、v3、FHIR 等醫療資料交換標準。",
+    "example": "FHIR 就是 HL7 組織近年主推的新一代標準。",
+    "unlockedByLessonId": ["lesson-03"]
+  },
+  {
+    "termId": "term-fhir",
+    "term": "FHIR",
+    "definition": "Fast Healthcare Interoperability Resources，HL7 制定的新一代醫療資料交換標準，採用 JSON + REST API 等現代網頁技術，降低開發門檻。",
+    "example": "這個學習網站示範的 Patient、Observation、Encounter 都是 FHIR 定義的資源（Resource）。",
+    "unlockedByLessonId": ["lesson-03"]
+  },
+  {
+    "termId": "term-rest-api",
+    "term": "REST API",
+    "definition": "一種透過標準 HTTP 方法（GET 查詢、POST 建立、PUT 更新、DELETE 刪除）操作資源的網路服務設計方式，FHIR 伺服器就是用這種方式提供服務。",
+    "example": "呼叫 POST /Patient 就能在 FHIR 伺服器上建立一筆新的病人資料。",
+    "unlockedByLessonId": ["lesson-04"]
+  },
+  {
+    "termId": "term-json",
+    "term": "JSON",
+    "definition": "一種輕量、易讀的資料格式，是目前 FHIR 資源最常用的表示方式，大多數程式語言（包含 JavaScript）都能直接解析。",
+    "example": "{ \"resourceType\": \"Patient\", \"name\": [...] } 就是一筆用 JSON 表示的 FHIR 資源。",
+    "unlockedByLessonId": ["lesson-04"]
+  },
+  {
+    "termId": "term-resourcetype",
+    "term": "resourceType",
+    "definition": "FHIR 資源最上層的欄位，標示這筆資料屬於哪一種資源類型（如 Patient、Observation），程式靠它決定要用哪套規則解析剩下的欄位。",
+    "example": "看到 resourceType 是 Observation，程式就知道要去找 code、value 這些觀察值相關欄位。",
+    "unlockedByLessonId": ["lesson-05"]
+  },
+  {
+    "termId": "term-id",
+    "term": "id",
+    "definition": "FHIR 伺服器在建立資源時自動分配的內部識別碼，用來在該伺服器上唯一定位這筆資源，換一台伺服器 id 通常會不同。",
+    "example": "網址 /Patient/137203956 裡的 137203956 就是這筆資源在這台伺服器上的 id。",
+    "unlockedByLessonId": ["lesson-06"]
+  },
+  {
+    "termId": "term-identifier",
+    "term": "identifier",
+    "definition": "用來在現實世界辨識這筆資源代表誰／是什麼的欄位，可以有多筆，常見於同一人在不同機構各自有不同的編號。",
+    "example": "陳先生在台大的病歷號與在長庚的病歷號，會分別記錄在 identifier 陣列的兩筆項目中。",
+    "unlockedByLessonId": ["lesson-07"]
+  },
+  {
+    "termId": "term-system",
+    "term": "system",
+    "definition": "通常搭配 identifier 或 coding 出現，標示這個代碼／編號是由哪個機構或哪套編碼系統發出的，常用一個 URL 表示。",
+    "example": "identifier.system 寫 http://tw-hospital-a/mrn，代表這組編號是 A 醫院的病歷號系統發出的。",
+    "unlockedByLessonId": ["lesson-07"]
+  },
+  {
+    "termId": "term-array-fields",
+    "term": "陣列欄位設計",
+    "definition": "FHIR 中很多欄位（如 name、identifier）被設計成陣列，因為現實世界裡同一個屬性本來就可能同時存在多筆值，處理時不能假設只有一筆。",
+    "example": "Patient.name 可以同時有本名與暱稱兩筆，程式要遍歷陣列篩選出需要的那一筆。",
+    "unlockedByLessonId": ["lesson-08"]
+  },
+  {
+    "termId": "term-clinicalstatus",
+    "term": "clinicalStatus",
+    "definition": "Condition 資源的欄位，標示這個診斷「目前」的臨床狀態，例如 active（進行中）、resolved（已痊癒）、inactive（不活躍）。",
+    "example": "clinicalStatus 是 resolved，代表這個病目前已經好了，不該被當成病人現在還有的病。",
+    "unlockedByLessonId": ["lesson-detective-01"]
+  },
+  {
+    "termId": "term-verificationstatus",
+    "term": "verificationStatus",
+    "definition": "Condition 資源的欄位，標示這個診斷「查證」的狀態，例如 confirmed（已確診）、provisional（暫定）、refuted（已查證排除）。與 clinicalStatus 是兩個獨立維度，要一起檢查。",
+    "example": "verificationStatus 是 refuted 時，代表這個診斷已經被證實是錯的，不能顯示成病人有這個病。",
+    "unlockedByLessonId": ["lesson-detective-01", "lesson-detective-02"]
+  },
+  {
+    "termId": "term-refuted",
+    "term": "refuted",
+    "definition": "verificationStatus 的其中一個值，意思是「經過查證後，證實這個診斷是錯的」，不是「尚未確認」。",
+    "example": "糖尿病診斷的 verificationStatus 是 refuted，代表病人查證後被排除並沒有糖尿病。",
+    "unlockedByLessonId": ["lesson-detective-02"]
+  },
+  {
+    "termId": "term-coding",
+    "term": "Coding／code.coding",
+    "definition": "用來表示一個標準化代碼的結構，包含 system（這個代碼是哪本字典／哪套編碼系統）與 code（實際的代碼值），兩者必須成對正確，不能混搭不同字典的代碼與 system。",
+    "example": "code 是 I10（ICD-10 的高血壓代碼），system 卻寫成 LOINC 的網址，就是常見的字典標錯本錯誤。",
+    "unlockedByLessonId": ["lesson-detective-03"]
+  },
+  {
+    "termId": "term-onsetdatetime",
+    "term": "onsetDateTime",
+    "definition": "Condition 資源記錄這個病症「開始發生」時間點的欄位，格式合法不代表邏輯合理，仍需常識檢查（例如不該是未來的日期）。",
+    "example": "今天是 2026-07-22，但 onsetDateTime 寫 2026-08-01，是不合理的未來日期。",
+    "unlockedByLessonId": ["lesson-detective-04"]
+  },
+  {
+    "termId": "term-subject",
+    "term": "subject",
+    "definition": "標示「這筆資料是關於誰」的欄位，常見於 Condition、Observation、Encounter 等資源，必須指向正確的資源類型（通常是 Patient）。",
+    "example": "Condition.subject 指向 Observation 資源，而不是 Patient，就是典型的參照型別指錯。",
+    "unlockedByLessonId": ["lesson-detective-05"]
+  },
+  {
+    "termId": "term-component",
+    "term": "component",
+    "definition": "Observation 資源用來記錄「一次觀察包含多個子數值」的陣列欄位，例如血壓同時包含收縮壓與舒張壓，每筆 component 都要靠 code 比對，不能假設順序。",
+    "example": "血壓的 component 陣列裡，不能假設第一筆一定是收縮壓，要看 code 是 8480-6（收縮壓）還是 8462-4（舒張壓）。",
+    "unlockedByLessonId": ["lesson-detective-06"]
+  },
+  {
+    "termId": "term-encounter-period",
+    "term": "Encounter.period",
+    "definition": "Encounter 資源記錄這次就診／服務起訖時間的欄位，包含 start 與 end，end 不該早於 start，需用常識檢查時間先後邏輯。",
+    "example": "period.end 比 period.start 還早，是明顯的時間邏輯錯誤。",
+    "unlockedByLessonId": ["lesson-detective-09"]
+  },
+  {
+    "termId": "term-encounter-ref",
+    "term": "encounter（參照欄位）",
+    "definition": "許多資源（如 Observation）用來標示「這筆資料是在哪一次就診／服務中產生」的參照欄位，必須指向 Encounter 資源，不能指向 Patient 等其他類型。",
+    "example": "Observation.encounter 指向 Patient/137203956 而不是 Encounter/xxx，就是參照型別指錯的常見錯誤。",
+    "unlockedByLessonId": ["lesson-detective-10"]
+  }
+]

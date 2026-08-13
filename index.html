@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FHIR 漸進式學習 — 開始學習</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<header class="top-bar">
+  <span class="brand">FHIR 漸進式學習</span>
+</header>
+
+<main class="page">
+  <h1>歡迎來到 FHIR 學習網</h1>
+  <p class="subtitle">用漸進式關卡，一步步學會醫療資料互通標準 FHIR。</p>
+
+  <div class="card">
+    <div class="entry-form" id="entry-form">
+      <label for="nickname">請輸入暱稱（不需要真實姓名）</label>
+      <input type="text" id="nickname" placeholder="例如：小明" maxlength="30">
+      <button class="primary-btn" id="start-btn">開始學習</button>
+      <div class="status-msg" id="status-msg"></div>
+    </div>
+
+    <div class="code-display" id="code-display" style="display:none;">
+      <div>這是你的學習代碼，請務必記下來：</div>
+      <div class="code" id="user-code-text"></div>
+      <button class="secondary-btn" id="copy-btn">複製代碼</button>
+      <div class="status-msg">之後可用這組代碼在「進度查詢」頁面查看學習紀錄，或回到這頁用代碼繼續學習。</div>
+      <div style="margin-top:16px;">
+        <button class="primary-btn" id="continue-btn">進入關卡地圖 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="resume-card" style="margin-top:16px;">
+    <h2 style="margin-top:0;">已經有學習代碼了？</h2>
+    <p class="subtitle" style="margin-bottom:12px;">輸入代碼即可繼續之前的學習進度，不會產生新身分。</p>
+    <div class="entry-form">
+      <input type="text" id="resume-code-input" placeholder="請輸入 8 碼學習代碼" maxlength="8" style="text-transform:uppercase;">
+      <button class="secondary-btn" id="resume-btn">繼續學習</button>
+      <div class="status-msg" id="resume-status-msg"></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/fhir-api.js?v=3"></script>
+<script src="js/session.js?v=3"></script>
+<script src="js/index.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FHIR 漸進式學習 — 辭典</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<header class="top-bar">
+  <a class="brand" href="lessons.html">FHIR 漸進式學習</a>
+  <nav>
+    <a href="lessons.html">關卡地圖</a>
+    <a href="progress.html">進度查詢</a>
+  </nav>
+</header>
+
+<main class="page">
+  <h1>FHIR 辭典</h1>
+  <p class="subtitle">完成關卡後會逐步解鎖對應的詞彙說明。</p>
+
+  <input type="text" class="search-box" id="search-box" placeholder="搜尋詞彙...">
+
+  <div class="glossary-list" id="glossary-list"></div>
+  <div class="status-msg" id="status-msg"></div>
+</main>
+
+<script src="js/fhir-api.js?v=3"></script>
+<script src="js/session.js?v=3"></script>
+<script src="js/glossary.js?v=3"></script>
+</body>
+</html>

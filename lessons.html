@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FHIR 漸進式學習 — 關卡地圖</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<header class="top-bar">
+  <a class="brand" href="lessons.html">FHIR 漸進式學習</a>
+  <nav>
+    <a href="glossary.html">辭典</a>
+    <a href="progress.html">進度查詢</a>
+  </nav>
+</header>
+
+<main class="page">
+
+  <section id="map-view">
+    <h1>關卡地圖</h1>
+    <p class="subtitle" id="welcome-msg"></p>
+    <div id="lesson-groups"></div>
+    <div style="margin-top:32px; text-align:center;">
+      <button class="secondary-btn" id="end-session-btn">結束本次學習</button>
+    </div>
+  </section>
+
+  <section id="lesson-view" style="display:none;">
+    <a href="lessons.html" class="secondary-btn" style="display:inline-block; margin-bottom:16px; text-decoration:none;">← 回到關卡地圖</a>
+    <div class="lesson-eyebrow" id="lesson-module-title"></div>
+    <h1 id="lesson-title"></h1>
+    <div class="lesson-content" id="lesson-content"></div>
+
+    <div id="quiz-container">
+      <div class="question-progress" id="question-progress"></div>
+      <div id="question-container"></div>
+    </div>
+
+    <div id="celebration-container" style="display:none;"></div>
+  </section>
+
+  <div class="status-msg" id="status-msg"></div>
+</main>
+
+<script src="js/fhir-api.js?v=3"></script>
+<script src="js/session.js?v=3"></script>
+<script src="js/lessons.js?v=3"></script>
+</body>
+</html>

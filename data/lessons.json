@@ -1,0 +1,545 @@
+[
+  {
+    "lessonId": "lesson-01",
+    "week": 1,
+    "moduleTitle": "地基觀念",
+    "title": "什麼是 EMR/EHR",
+    "prerequisiteLessonId": null,
+    "content": "EMR（Electronic Medical Record，電子病歷）指單一醫療院所內部，將病人病歷資料電子化保存的系統，通常只在該院所內使用，較少考慮與其他院所交換資料。EHR（Electronic Health Record，電子健康紀錄）概念上比 EMR 更廣，強調病人在不同院所、不同照護場域所累積的健康資料，能被整合、跨機構共享與查閱。\n\n台灣的現況是：健保雲端藥歷、健保快易通已經整合了部分資料（例如用藥紀錄、檢驗檢查結果），但各醫院自己開發或採購的電子病歷系統（例如長庚用的系統、台大用的系統、榮總用的系統）彼此格式並不相容。同一位病人在不同醫院之間的完整病歷，幾乎無法直接互通——病人常常要重複做檢查，醫師也要重新問一次病史，因為前一家醫院的資料傳不過來，或傳過來也是格式對不起來的一堆文字或影像檔，系統無法自動判讀。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "EMR 與 EHR 最主要的差別是什麼？",
+        "options": [
+          "EMR 是紙本病歷，EHR 是電子病歷",
+          "EMR 著重單一院所內的病歷電子化，EHR 強調跨院所／跨照護場域資料的整合與共享",
+          "EMR 只用在健保，EHR 只用在自費",
+          "兩者完全相同，只是不同國家的說法"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "台灣醫院電子病歷「各自為政」最直接造成的問題是？",
+        "options": [
+          "醫院電費增加",
+          "病人在不同醫院之間看診，資料難以互通，常需重複檢查與重新問診",
+          "健保卡無法感應",
+          "醫師無法使用電腦"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-02",
+    "week": 1,
+    "moduleTitle": "地基觀念",
+    "title": "Interoperability（互通性）這個核心問題",
+    "prerequisiteLessonId": "lesson-01",
+    "content": "互通性（Interoperability）指不同資訊系統之間，能夠正確地交換資料，並且雙方都能「看懂」、正確解讀對方傳來的資料的意義，而不只是把檔案傳過去而已。\n\n互通性可以拆成幾個層次來看：技術層次（資料傳得過去，例如格式相容、連線正常）、語意層次（雙方對同一個詞或代碼的理解一致，例如「高血壓」不會被另一個系統誤讀成別的意思）。FHIR 真正想解決的，主要就是技術層次加上語意層次的互通問題——而不只是把病歷印成 PDF 傳真過去這種「人看得懂、但機器讀不懂」的做法。傳真雖然也算「資料傳過去了」，但接收端的系統無法自動解析內容、無法讓程式進一步利用，這就不算達成真正的互通性。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "「互通性（Interoperability）」在醫療資訊系統中最核心的意義是？",
+        "options": [
+          "兩個系統可以互相連上網路",
+          "資料傳輸速度夠快",
+          "不同系統之間能正確交換，並且正確解讀彼此的資料語意",
+          "所有醫院都用同一套軟體"
+        ],
+        "correctAnswerIndex": 2
+      },
+      {
+        "type": "single-choice",
+        "question": "以下哪一種做法「不算」真正解決互通性問題？",
+        "options": [
+          "用標準化代碼（如 ICD-10）描述診斷，讓不同系統都能正確辨識",
+          "把病歷印成 PDF 傳真給另一家醫院",
+          "用共同的資料格式（如 FHIR JSON）讓系統間可直接讀取欄位",
+          "雙方系統都採用相同的資源結構定義"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-03",
+    "week": 1,
+    "moduleTitle": "地基觀念",
+    "title": "HL7 是什麼、FHIR 在標準演進中的位置",
+    "prerequisiteLessonId": "lesson-02",
+    "content": "HL7（Health Level Seven）是一個國際醫療資訊標準制定組織，從 1980 年代開始制定醫療資料交換標準。早期主要標準是 HL7 v2（用特定分隔符號組成的純文字訊息格式，至今許多醫院內部系統仍在使用），後來發展出 HL7 v3（改用 XML，結構更嚴謹，但過於複雜、導入困難，實務上採用率不高）。\n\nFHIR（Fast Healthcare Interoperability Resources）是 HL7 近年主推的新一代標準，截取了 v2 的實用性與 v3 的結構化優點，採用現代網頁開發常見的 JSON + REST API 技術，目的就是讓一般軟體開發者更容易上手、實作門檻更低，不需要先學會醫療產業獨有的特殊傳輸協定。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "FHIR 是由哪個組織制定的標準？",
+        "options": [
+          "WHO 世界衛生組織",
+          "HL7（Health Level Seven）",
+          "ISO 國際標準組織",
+          "台灣衛福部"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "FHIR 相較於 HL7 v2/v3，最主要想解決的問題是什麼？",
+        "options": [
+          "讓標準變得更加複雜精細",
+          "降低導入門檻，讓開發者能用現代常見技術更容易實作互通",
+          "完全取代所有資料庫系統",
+          "只給大型醫院使用"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-04",
+    "week": 1,
+    "moduleTitle": "地基觀念",
+    "title": "FHIR 為什麼採用 JSON + REST API",
+    "prerequisiteLessonId": "lesson-03",
+    "content": "FHIR 資源（Resource）可以用 JSON 或 XML 表示，但目前業界實務上 JSON 是主流。JSON 的優點是格式精簡、大多數程式語言（包含 JavaScript）都原生支援解析，學習曲線低。\n\nREST API 則是透過標準的 HTTP 方法操作資源：GET 用來查詢、POST 用來建立新資源、PUT 用來更新既有資源、DELETE 用來刪除資源。這跟一般網頁開發者熟悉的 Web API 使用方式幾乎一樣，大幅降低了醫療資訊系統的開發門檻——不需要學習醫療產業獨有的特殊傳輸協定，只要會呼叫 API，就能開始串接 FHIR。\n\n範例：\n```json\n{\n  \"resourceType\": \"Patient\",\n  \"name\": [{ \"text\": \"陳大文\" }]\n}\n```\n這是一筆用 JSON 表示的 Patient 資源，只要 POST 到伺服器的 /Patient 端點，就能建立這筆資料。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "在 FHIR 的 REST API 中，想要「新增」一筆資源時應該使用哪個 HTTP 方法？",
+        "options": ["GET", "POST", "DELETE", "HEAD"],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "FHIR 選擇 JSON 作為主要資料格式的關鍵原因是？",
+        "options": [
+          "JSON 是醫療業界專屬格式",
+          "JSON 格式精簡、被現代程式語言廣泛支援，降低開發門檻",
+          "JSON 無法被瀏覽器讀取",
+          "JSON 是 HL7 v2 的延伸格式"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-05",
+    "week": 2,
+    "moduleTitle": "Resource 基礎",
+    "title": "resourceType 是什麼，程式怎麼靠它判斷資料種類",
+    "prerequisiteLessonId": "lesson-04",
+    "content": "每一筆 FHIR 資料（稱為一個 Resource）最上層一定會有一個 resourceType 欄位，標示這筆資料屬於哪一種資源類型，例如 \"Patient\"、\"Observation\"、\"Condition\"、\"Encounter\" 等。\n\n程式在處理收到的 FHIR 資料時，第一步幾乎都是先讀取 resourceType 欄位，才知道接下來要用哪一套邏輯去解析剩下的欄位——因為不同 resourceType 允許出現的欄位、欄位的意義都不一樣。可以把 resourceType 想成是資料的「身分證上的類別欄」，決定了這份文件要用哪本說明書來讀。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "在 FHIR 資源中，resourceType 欄位的作用是什麼？",
+        "options": [
+          "記錄資料建立的時間",
+          "標示這筆資料屬於哪一種資源類型，決定要用哪套規則解析",
+          "記錄資料的檔案大小",
+          "只是給人看的註解，程式不會用到"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "如果一支程式收到一筆 FHIR 資料，卻沒有先檢查 resourceType 就直接當作 Patient 處理，可能發生什麼問題？",
+        "options": [
+          "不會有問題，所有 resourceType 欄位都一樣",
+          "如果實際上是 Observation 等其他類型，欄位意義對不起來，可能誤判或出錯",
+          "程式會自動修正 resourceType",
+          "FHIR 伺服器會拒絕所有請求"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-06",
+    "week": 2,
+    "moduleTitle": "Resource 基礎",
+    "title": "id 是什麼（伺服器內部門牌號）",
+    "prerequisiteLessonId": "lesson-05",
+    "content": "id 是 FHIR 伺服器在建立一筆資源時，自動分配給它的內部識別碼，用來在這台伺服器上唯一定位這筆資源，例如網址 /Patient/137203956 裡的 137203956 就是這筆 Patient 資源的 id。\n\nid 是「伺服器賦予的門牌號」，同一筆資料如果被複製到另一台 FHIR 伺服器，id 通常會不一樣（因為是不同伺服器各自分配的）。id 不是設計來給「現實世界中辨識這是誰」用的，那是下一關要講的 identifier 的工作。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "FHIR 資源的 id 欄位是由誰決定的？",
+        "options": [
+          "使用者自訂，想填什麼就填什麼",
+          "通常由 FHIR 伺服器在建立資源時自動分配，用來在該伺服器上定位資源",
+          "由病人的健保卡號直接產生",
+          "一定要是病人的身分證字號"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "同一筆病人資料如果被搬到另一台 FHIR 伺服器上，id 最可能發生什麼變化？",
+        "options": [
+          "id 一定維持完全相同",
+          "id 可能不同，因為是各伺服器各自分配的內部識別碼",
+          "id 會自動變成 0",
+          "id 欄位會消失"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-07",
+    "week": 2,
+    "moduleTitle": "Resource 基礎",
+    "title": "identifier 是什麼、跟 id 的差別",
+    "prerequisiteLessonId": "lesson-06",
+    "content": "identifier 是用來在「現實世界」辨識這筆資源代表的是誰／是什麼的欄位，常見情境是同一個人在不同醫院各自有自己院內的病歷號碼——例如陳先生在台大醫院的病歷號是 TA-00123，在長庚醫院的病歷號是 CG-88761，這兩個號碼在各自醫院的系統裡都能找到「同一個陳先生」。\n\nFHIR 用 identifier 陣列來記錄這種情況：每一筆 identifier 包含 system（代表這個號碼是哪個機構／哪套編碼系統發出的，通常是一個 URL）與 value（實際的號碼）。\n\n跟 id 的差別是——id 是「這台 FHIR 伺服器」分配的內部門牌號，只在這台伺服器上有意義；identifier 則是「現實世界」中，某個機構或系統認定的身分編號，可以跨伺服器、跨系統沿用同一組 identifier 去辨認同一個人。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "陳先生在台大醫院的病歷號是 TA-00123，在長庚醫院的病歷號是 CG-88761。在 FHIR 中，這種情境最適合用什麼方式表示？",
+        "options": [
+          "兩筆完全獨立、互不相關的 Patient 資源，無法關聯",
+          "在 identifier 陣列中，分別記錄兩個 system（代表醫院）與各自的 value（病歷號）",
+          "只能記錄其中一家醫院的號碼",
+          "把兩個號碼直接串接寫進 id 欄位"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "id 和 identifier 最關鍵的差別是？",
+        "options": [
+          "兩者完全一樣，只是欄位名稱不同",
+          "id 是伺服器內部分配的門牌號，identifier 是現實世界機構認定、可跨系統沿用的身分編號",
+          "id 只能是英文，identifier 只能是數字",
+          "identifier 是給機器看的，id 是給人看的"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-08",
+    "week": 2,
+    "moduleTitle": "Resource 基礎",
+    "title": "FHIR 陣列設計的邏輯",
+    "prerequisiteLessonId": "lesson-07",
+    "content": "在 FHIR 資源裡，很多欄位被設計成陣列（可以有 0 到多筆），例如 Patient.name 可以有多筆（病人可能同時有本名、曾用名、暱稱、不同語言的姓名），Patient.identifier 也可以有多筆（如同上一關的例子，同一人在不同醫院有不同病歷號）。\n\n這種設計反映了真實世界的複雜性——很多屬性本來就不是「只有一個值」，而是「在不同情境下可以同時存在多個值」。因此在寫程式處理 FHIR 資料時，要記得這些欄位的型別是陣列，不能直接假設「一定只有一筆」，而是需要遍歷整個陣列、依情境（例如 name.use 的值是 official 還是 nickname、identifier.system 是哪個機構）去篩選出你真正需要的那一筆。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "為什麼 Patient.identifier 被設計成陣列而不是單一物件？",
+        "options": [
+          "純粹是歷史遺留的設計失誤",
+          "因為現實中同一人可能在不同機構有不同的識別碼，陣列才能同時記錄多筆",
+          "陣列比較節省儲存空間",
+          "FHIR 規定所有欄位都必須是陣列"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "處理 FHIR 資料中 name 這種陣列欄位時，以下哪個做法是正確的？",
+        "options": [
+          "直接假設陣列只有一筆，取第一筆就好，不用檢查內容",
+          "遍歷整個陣列，依需要的情境（如 name.use）篩選出正確的那一筆再使用",
+          "陣列欄位不需要處理，程式會自動選好",
+          "把陣列裡所有姓名字串直接串接顯示"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-09",
+    "week": 3,
+    "moduleTitle": "CodeableConcept",
+    "title": "CodeableConcept 是什麼",
+    "prerequisiteLessonId": "lesson-08",
+    "content": "即將推出",
+    "questions": []
+  },
+  {
+    "lessonId": "lesson-10",
+    "week": 3,
+    "moduleTitle": "CodeableConcept",
+    "title": "選對代碼系統",
+    "prerequisiteLessonId": "lesson-09",
+    "content": "即將推出",
+    "questions": []
+  },
+  {
+    "lessonId": "lesson-detective-01",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "已痊癒的診斷",
+    "prerequisiteLessonId": null,
+    "content": "Condition 的 clinicalStatus 和 verificationStatus 是兩個獨立的維度，缺一不可地要一起檢查。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "翻譯機看到這筆 Condition，直接印出「陳先生目前有高血壓」，哪裡不對？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"resolved\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"confirmed\" }] },\n  \"code\": { \"text\": \"高血壓\" }\n}",
+        "options": [
+          "clinicalStatus 是 resolved（已痊癒），不該說「目前有」",
+          "verificationStatus 是 confirmed，代表還沒確診",
+          "code 欄位缺少 system，資料不合法",
+          "沒有問題，這句話是對的"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-02",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "refuted 是什麼意思",
+    "prerequisiteLessonId": "lesson-detective-01",
+    "content": "refuted 不是「尚未確認」，是「查證後，證實這個診斷是錯的」。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "翻譯機該不該把這筆糖尿病診斷顯示在「病人目前的疾病清單」？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"active\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"refuted\" }] },\n  \"code\": { \"text\": \"糖尿病\" }\n}",
+        "options": [
+          "不該，refuted 代表已查證排除，病人並沒有這個病",
+          "該，因為 clinicalStatus 是 active",
+          "不確定，refuted 代表還在檢查中",
+          "該，只要有 code 欄位就該顯示"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-03",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "字典標錯本",
+    "prerequisiteLessonId": "lesson-detective-02",
+    "content": "system 決定了 code 要去哪本字典查，兩者必須成對正確。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "這筆診斷的 code 區塊，哪裡寫錯了？",
+        "codeSnippet": "{\n  \"code\": {\n    \"coding\": [{ \"system\": \"http://loinc.org\", \"code\": \"I10\" }],\n    \"text\": \"高血壓\"\n  }\n}",
+        "options": [
+          "I10 是 ICD-10 的代碼，但 system 卻寫成 LOINC 的網址",
+          "text 欄位不該用中文",
+          "code 欄位不該有 I10 這種格式",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-04",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "不合理的發病日期",
+    "prerequisiteLessonId": "lesson-detective-03",
+    "content": "格式合法不代表邏輯合理，日期欄位也要用常識檢查。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "假設今天是 2026-07-22，這筆資料哪裡不合理？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"onsetDateTime\": \"2026-08-01\"\n}",
+        "options": [
+          "onsetDateTime 是未來的日期，病不可能還沒開始就被記錄",
+          "格式應該用 YYYY/MM/DD",
+          "onsetDateTime 應該叫 startDate",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-05",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "指錯資源類型",
+    "prerequisiteLessonId": "lesson-detective-04",
+    "content": "subject 這個欄位的意思是「這筆資料是關於誰的」，必須指向 Patient。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "這筆 Condition 的 subject 有什麼問題？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"subject\": { \"reference\": \"Observation/137204164\" }\n}",
+        "options": [
+          "subject 指向了 Observation，應該指向 Patient",
+          "reference 不該用斜線分隔",
+          "subject 欄位名稱寫錯了",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-06",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "取值不能靠位置",
+    "prerequisiteLessonId": "lesson-detective-05",
+    "content": "component 陣列裡取值一定要靠 code 比對，不能假設順序。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "這筆血壓資料的兩個 component，問題出在哪？",
+        "codeSnippet": "{\n  \"component\": [\n    { \"code\": { \"coding\": [{ \"code\": \"8480-6\", \"display\": \"Systolic\" }] }, \"valueQuantity\": { \"value\": 152 } },\n    { \"code\": { \"coding\": [{ \"code\": \"8480-6\", \"display\": \"Systolic\" }] }, \"valueQuantity\": { \"value\": 94 } }\n  ]\n}",
+        "options": [
+          "兩個 component 的 code 都是收縮壓（8480-6），沒有舒張壓（8462-4）",
+          "valueQuantity 缺少 unit",
+          "component 不該是陣列",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-07",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "缺漏關鍵欄位",
+    "prerequisiteLessonId": "lesson-detective-06",
+    "content": "格式合法不代表資訊完整，Condition 少了狀態欄位會讓人無法判斷。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "這筆診斷紀錄少了什麼，會讓人很不安心？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"code\": { \"text\": \"高血壓\" },\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"recordedDate\": \"2024-03-15\"\n}",
+        "options": [
+          "沒有 clinicalStatus 和 verificationStatus，不知道現在還有沒有、確不確診",
+          "沒有 onsetDateTime",
+          "code 沒有寫 system",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-08",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "邏輯互斥的組合",
+    "prerequisiteLessonId": "lesson-detective-07",
+    "content": "兩個欄位各自合法，放在一起卻可能互相矛盾。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "這筆氣喘診斷的兩個狀態欄位，合不合理？",
+        "codeSnippet": "{\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"resolved\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"refuted\" }] }\n}",
+        "options": [
+          "不合理，refuted 代表根本沒有這個病，resolved 卻預設曾經得過",
+          "合理，這是常見組合",
+          "不合理，resolved 應該搭配 unconfirmed",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-09",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "時間邏輯錯誤",
+    "prerequisiteLessonId": "lesson-detective-08",
+    "content": "Encounter 的 period 也要用常識檢查時間先後。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "這筆 Encounter 的 period 有什麼問題？",
+        "codeSnippet": "{\n  \"resourceType\": \"Encounter\",\n  \"period\": {\n    \"start\": \"2026-03-15T09:30:00+08:00\",\n    \"end\": \"2026-03-15T09:10:00+08:00\"\n  }\n}",
+        "options": [
+          "end 早於 start，結束時間不可能比開始時間早",
+          "時區寫錯了",
+          "period 不該用 start/end",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-detective-10",
+    "week": 4,
+    "moduleTitle": "找碴實戰",
+    "title": "encounter 欄位指錯類型",
+    "prerequisiteLessonId": "lesson-detective-09",
+    "content": "encounter 欄位應該指向 Encounter，不是 Patient——跟 subject 的規則一樣，但容易搞混。",
+    "questions": [
+      {
+        "type": "find-the-error",
+        "question": "這筆 Observation 的 encounter 欄位哪裡錯了？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"encounter\": { \"reference\": \"Patient/137203956\" }\n}",
+        "options": [
+          "encounter 應該指向 Encounter/xxx，不是 Patient",
+          "subject 和 encounter 不能同時存在",
+          "reference 格式錯誤",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-11",
+    "week": 5,
+    "moduleTitle": "Reference 積木串接",
+    "title": "Reference 是什麼",
+    "prerequisiteLessonId": "lesson-detective-10",
+    "content": "即將推出",
+    "questions": []
+  },
+  {
+    "lessonId": "lesson-12",
+    "week": 5,
+    "moduleTitle": "Reference 積木串接",
+    "title": "串接多筆 Reference 組成完整病歷",
+    "prerequisiteLessonId": "lesson-11",
+    "content": "即將推出",
+    "questions": []
+  },
+  {
+    "lessonId": "lesson-13",
+    "week": 6,
+    "moduleTitle": "Micro-IG 概念",
+    "title": "什麼是 Implementation Guide",
+    "prerequisiteLessonId": "lesson-12",
+    "content": "即將推出",
+    "questions": []
+  },
+  {
+    "lessonId": "lesson-14",
+    "week": 6,
+    "moduleTitle": "Micro-IG 概念",
+    "title": "Micro-IG 實作入門",
+    "prerequisiteLessonId": "lesson-13",
+    "content": "即將推出",
+    "questions": []
+  },
+  {
+    "lessonId": "lesson-15",
+    "week": 7,
+    "moduleTitle": "進階延伸",
+    "title": "FHIR 在台灣的應用現況",
+    "prerequisiteLessonId": "lesson-14",
+    "content": "即將推出",
+    "questions": []
+  },
+  {
+    "lessonId": "lesson-16",
+    "week": 7,
+    "moduleTitle": "進階延伸",
+    "title": "從初學者到實作者的下一步",
+    "prerequisiteLessonId": "lesson-15",
+    "content": "即將推出",
+    "questions": []
+  }
+]
