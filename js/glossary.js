@@ -21,6 +21,7 @@ async function loadCompletedLessonIds(patientId) {
     const coding = resource.code && resource.code.coding && resource.code.coding[0];
     if (coding && coding.system === LESSON_CODE_SYSTEM) ids.add(coding.code);
   });
+  Object.keys(getLocalCompletions()).forEach((lessonId) => ids.add(lessonId));
   return ids;
 }
 

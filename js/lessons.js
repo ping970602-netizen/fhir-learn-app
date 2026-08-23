@@ -28,7 +28,7 @@ async function loadCompletedLessons(patientId) {
       map[lessonId] = { score, effectiveDateTime: time };
     }
   });
-  return map;
+  return mergeLocalCompletions(map);
 }
 
 function lessonState(lesson) {
@@ -297,6 +297,7 @@ async function finishLesson(score) {
       effectiveDateTime: new Date().toISOString(),
       valueQuantity: { value: score, unit: '%' }
     });
+    saveLocalCompletion(currentLesson.lessonId, score);
     window.location.href = 'lessons.html';
   } catch (err) {
     console.error(err);
