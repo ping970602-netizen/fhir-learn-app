@@ -28,6 +28,39 @@
           "醫師無法使用電腦"
         ],
         "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼病人轉院後，醫師常常需要重新問一次病史？",
+        "options": [
+          "因為病人記性不好，忘記自己的病史",
+          "因為前一家醫院的資料格式與這家不相容，系統無法自動判讀",
+          "因為法律規定每次就醫都要重新問診",
+          "因為健保不給付調閱病歷的費用"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "健保雲端藥歷、健保快易通目前整合的資料屬於下列何者？",
+        "options": [
+          "各醫院完整的病歷系統，包含醫師的所有病歷記錄",
+          "部分資料，例如用藥紀錄、檢驗檢查結果",
+          "病人的財務與保險理賠資料",
+          "醫院內部的排班與人事資料"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "根據文章，EMR/EHR 互通性不足的根本原因最可能是？",
+        "options": [
+          "各醫院電子病歷系統各自開發或採購，格式並不相容",
+          "病人不願意授權醫院調閱資料",
+          "台灣網路基礎建設太差",
+          "醫師不熟悉電腦操作"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -58,6 +91,39 @@
           "把病歷印成 PDF 傳真給另一家醫院",
           "用共同的資料格式（如 FHIR JSON）讓系統間可直接讀取欄位",
           "雙方系統都採用相同的資源結構定義"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "文章中提到，互通性可以拆成哪兩個層次來看？",
+        "options": [
+          "速度層次與價格層次",
+          "技術層次與語意層次",
+          "法律層次與醫療層次",
+          "硬體層次與軟體層次"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼把病歷印成 PDF 傳真過去，不算是達成真正的互通性？",
+        "options": [
+          "傳真機容易故障",
+          "PDF 檔案太大，傳輸速度慢",
+          "接收端系統無法自動解析內容，機器讀不懂",
+          "PDF 格式在台灣不合法"
+        ],
+        "correctAnswerIndex": 2
+      },
+      {
+        "type": "single-choice",
+        "question": "下列何者最能達成語意層次的互通？",
+        "options": [
+          "雙方都用同一種顏色的資料夾",
+          "用標準化代碼（如 ICD-10、LOINC）描述相同的醫療概念",
+          "雙方系統都裝在同一棟大樓",
+          "用相同廠牌的電腦"
         ],
         "correctAnswerIndex": 1
       }
@@ -92,6 +158,39 @@
           "只給大型醫院使用"
         ],
         "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "HL7 v2 至今仍被許多醫院內部系統使用，它的資料格式特色是？",
+        "options": [
+          "用特定分隔符號組成的純文字訊息格式",
+          "完全用圖片格式儲存",
+          "只能用於影像醫學",
+          "採用區塊鏈技術"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "HL7 v3 為什麼實務上採用率不高？",
+        "options": [
+          "v3 太簡單，功能不足",
+          "v3 改用 XML，結構嚴謹但過於複雜、導入困難",
+          "v3 只能在 Windows 系統運作",
+          "v3 沒有國際標準組織支持"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "FHIR 名稱中的 Fast 想強調的重點最接近下列何者？",
+        "options": [
+          "伺服器的網路速度快",
+          "開發者能更快上手、更快實作互通",
+          "病人看診速度變快",
+          "資料庫查詢速度快"
+        ],
+        "correctAnswerIndex": 1
       }
     ]
   },
@@ -119,6 +218,36 @@
           "JSON 是 HL7 v2 的延伸格式"
         ],
         "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "以下這段用來建立 Patient 的請求，HTTP 方法用錯了，應該用哪一個？",
+        "codeSnippet": "PUT /Patient\nContent-Type: application/fhir+json\n\n{\n  \"resourceType\": \"Patient\",\n  \"name\": [{ \"text\": \"陳小美\" }]\n}",
+        "options": [
+          "應該用 POST，因為這是要新增一筆全新的資源",
+          "應該用 GET，因為這是查詢",
+          "應該用 DELETE",
+          "PUT 本身沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "REST API 中，若要「更新」一筆已存在的資源，應該使用哪個 HTTP 方法？",
+        "options": ["GET", "POST", "PUT", "HEAD"],
+        "correctAnswerIndex": 2
+      },
+      {
+        "type": "find-the-error",
+        "question": "這段 JSON 有語法錯誤，請找出問題所在。",
+        "codeSnippet": "{\n  \"resourceType\": \"Patient\",\n  \"name\": [{ \"text\": \"陳小美\" }],\n}",
+        "options": [
+          "陣列最後多了一個逗號（trailing comma），這在標準 JSON 中不合法",
+          "resourceType 拼字錯誤",
+          "name 不應該是陣列",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -149,6 +278,40 @@
           "如果實際上是 Observation 等其他類型，欄位意義對不起來，可能誤判或出錯",
           "程式會自動修正 resourceType",
           "FHIR 伺服器會拒絕所有請求"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "程式看到這筆資料想解析成 Observation，可是解析失敗，問題出在哪？",
+        "codeSnippet": "{\n  \"resourceType\": \"Obsevation\",\n  \"status\": \"final\",\n  \"code\": { \"text\": \"體溫\" }\n}",
+        "options": [
+          "resourceType 拼字打錯了（應該是 Observation）",
+          "status 欄位不該存在",
+          "code 不該用 text",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "如果同一支程式要同時處理 Patient、Observation、Condition 三種資料，程式最合理的第一步是？",
+        "options": [
+          "假設收到的都是 Patient",
+          "先讀取 resourceType，再依類型分流處理邏輯",
+          "忽略 resourceType，直接讀取所有欄位",
+          "把三種資料都轉成純文字比對"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "下列哪一個最能形容 resourceType 的角色？",
+        "options": [
+          "資料的建立時間戳記",
+          "資料的類別標籤，決定要用哪本說明書解析",
+          "伺服器的網址",
+          "使用者的密碼"
         ],
         "correctAnswerIndex": 1
       }
@@ -183,6 +346,40 @@
           "id 欄位會消失"
         ],
         "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "以下這筆 Patient 資源的 id 欄位，型別哪裡不對？",
+        "codeSnippet": "{\n  \"resourceType\": \"Patient\",\n  \"id\": 137203956,\n  \"name\": [{ \"text\": \"陳先生\" }]\n}",
+        "options": [
+          "id 應該是字串（用雙引號包住），而不是數字",
+          "id 不應該存在",
+          "id 應該放在 name 裡面",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "如果你把同一筆 Patient 資料從伺服器 A 複製一份 POST 到伺服器 B，這筆資料在 B 上的 id 會是？",
+        "options": [
+          "一定跟 A 上的 id 完全相同",
+          "通常會不同，因為是 B 伺服器重新分配的",
+          "一定是 0",
+          "不會有 id"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "網址 /Observation/98765 中，98765 代表的是？",
+        "options": [
+          "這筆 Observation 的 id，伺服器用來定位這筆資源",
+          "病人的身分證字號",
+          "這次就診的科別代碼",
+          "觀察值的實際數字"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -213,6 +410,40 @@
           "id 是伺服器內部分配的門牌號，identifier 是現實世界機構認定、可跨系統沿用的身分編號",
           "id 只能是英文，identifier 只能是數字",
           "identifier 是給機器看的，id 是給人看的"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Patient 資源用 identifier 記錄陳先生在台大醫院的病歷號，哪裡寫錯了？",
+        "codeSnippet": "{\n  \"resourceType\": \"Patient\",\n  \"identifier\": {\n    \"system\": \"http://ntuh.tw/mrn\",\n    \"value\": \"TA-00123\"\n  }\n}",
+        "options": [
+          "identifier 應該是陣列（用中括號 []），這裡卻寫成單一物件",
+          "system 不該是網址格式",
+          "value 不該用字串",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "陳先生同時在台大與長庚看診，各有一組病歷號，這種情境最適合用 identifier 的什麼特性來處理？",
+        "options": [
+          "identifier 只能存一筆，所以要選一家醫院的號碼",
+          "identifier 是陣列，可以同時存放兩家醫院各自的 system 與 value",
+          "把兩組號碼合併成一組新號碼",
+          "用 id 欄位分別記錄"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "以下哪一項最準確描述 identifier.system 的用途？",
+        "options": [
+          "記錄資源建立的時間",
+          "標示這組編號是由哪個機構／哪套編碼系統發出的",
+          "記錄資源的版本號",
+          "記錄伺服器的網址"
         ],
         "correctAnswerIndex": 1
       }
@@ -247,6 +478,40 @@
           "把陣列裡所有姓名字串直接串接顯示"
         ],
         "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Patient 想同時記錄本名與暱稱，但下面的寫法哪裡有問題？",
+        "codeSnippet": "{\n  \"resourceType\": \"Patient\",\n  \"name\": { \"text\": \"陳大文\" },\n  \"nickname\": \"阿文\"\n}",
+        "options": [
+          "name 應該是陣列，每一筆用 use 欄位區分本名/暱稱，而不是另外發明 nickname 欄位",
+          "text 欄位不能用中文",
+          "resourceType 不該出現",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼 Patient.identifier 被設計成陣列，而不是像 gender 那樣的單一值？",
+        "options": [
+          "因為陣列比較節省儲存空間",
+          "因為現實中同一人可能同時有多組機構發的編號，需要並存",
+          "因為 FHIR 規定所有欄位都必須是陣列",
+          "純粹是歷史遺留問題，沒有實際理由"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "處理 name 這種陣列欄位時，以下何者是正確的程式邏輯？",
+        "options": [
+          "直接取陣列的第一筆使用，不用檢查內容",
+          "遍歷整個陣列，依需要的情境（如 name.use）篩選正確的那一筆",
+          "把陣列所有項目的文字直接串接顯示",
+          "陣列一定只會有一筆，不用特別處理"
+        ],
+        "correctAnswerIndex": 1
       }
     ]
   },
@@ -256,8 +521,66 @@
     "moduleTitle": "CodeableConcept",
     "title": "CodeableConcept 是什麼",
     "prerequisiteLessonId": "lesson-08",
-    "content": "即將推出",
-    "questions": []
+    "content": "CodeableConcept 是 FHIR 裡最常見的結構之一，用來同時記錄「人看得懂的文字」與「機器看得懂的標準代碼」。它的結構通常長這樣：{ coding: [...], text: \"...\" }。coding 是一個陣列，裡面每一筆包含 system（代碼來自哪本字典）與 code（實際代碼值），可以同時放進好幾種不同編碼系統對同一個概念的代碼（例如同時放 ICD-10 和 SNOMED CT 對同一個診斷的代碼）；text 則是給人看的自由文字描述，即使系統找不到完全對應的標準代碼，也可以先用 text 記錄下來。\n\n之前在「字典標錯本」關卡看到的 code.coding，其實整個 code 欄位就是一個 CodeableConcept——這也是為什麼很多 FHIR 資源（Condition.code、Observation.code、MedicationRequest.medicationCodeableConcept 等）都用同一種結構，因為它們都需要「代碼＋文字說明」這種彈性表達方式。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "CodeableConcept 的兩個主要組成部分是？",
+        "options": [
+          "id 與 identifier",
+          "coding（代碼陣列）與 text（自由文字描述）",
+          "system 與 value",
+          "start 與 end"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼 CodeableConcept 的 coding 是陣列，可以放多筆？",
+        "options": [
+          "因為同一個醫療概念，可能同時有多套編碼系統(如 ICD-10、SNOMED CT)的對應代碼，需要並存",
+          "因為系統規定每個欄位都要是陣列",
+          "純粹節省儲存空間",
+          "因為只能填一種語言"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆診斷的 code 欄位，屬於 CodeableConcept 結構嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"code\": \"高血壓\"\n}",
+        "options": [
+          "不算，code 應該是包含 coding 陣列與 text 的 CodeableConcept 物件，不能直接寫成純文字字串",
+          "算，這樣寫沒問題",
+          "code 不該出現在 Condition 裡",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "當系統找不到任何標準代碼能精確描述這個醫療概念時，CodeableConcept 該怎麼處理？",
+        "options": [
+          "放棄記錄這筆資料",
+          "只填 text 描述，coding 陣列可以留空或省略",
+          "硬塞一個不相關的代碼進去",
+          "改用 Reference 欄位"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆過敏紀錄同時用 ICD-10 和 SNOMED CT 記錄同一個過敏原，寫法對嗎？",
+        "codeSnippet": "{\n  \"code\": {\n    \"coding\": [\n      { \"system\": \"http://hl7.org/fhir/sid/icd-10\", \"code\": \"T78.4\" },\n      { \"system\": \"http://snomed.info/sct\", \"code\": \"91936005\" }\n    ],\n    \"text\": \"盤尼西林過敏\"\n  }\n}",
+        "options": [
+          "對，coding 陣列同時放兩套編碼系統各自的代碼，text 提供文字描述，是 CodeableConcept 的正確用法",
+          "不對，一個 coding 陣列只能放一筆",
+          "不對，text 不該存在",
+          "不對，兩個 system 不能同時出現"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
   },
   {
     "lessonId": "lesson-10",
@@ -265,8 +588,55 @@
     "moduleTitle": "CodeableConcept",
     "title": "選對代碼系統",
     "prerequisiteLessonId": "lesson-09",
-    "content": "即將推出",
-    "questions": []
+    "content": "FHIR 本身不發明醫療代碼，而是引用既有的國際編碼系統，依資料種類選擇最合適的字典：診斷（Condition.code）常用 ICD-10 或 SNOMED CT；檢驗檢查項目（Observation.code）常用 LOINC；藥品常用 ATC 或健保署藥品代碼。選錯字典最常見的後果，就是之前看過的「system 與 code 對不起來」——code 是對的數字，但 system 網址指向錯的字典，導致解析出完全不同的意思。\n\n選代碼系統的原則：先看這筆資料的性質（診斷？檢驗？藥品？），再查 FHIR 官方文件或該資源的 Terminology Binding 建議使用哪套編碼系統，盡量避免自己發明代碼。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "檢驗檢查項目(如血糖、血壓)最常使用哪一套國際編碼系統？",
+        "options": ["ICD-10", "LOINC", "SNOMED CT", "ATC"],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "診斷資料(如高血壓、糖尿病)最常使用下列哪一套編碼系統？",
+        "options": ["LOINC", "ICD-10 或 SNOMED CT", "ATC", "DICOM"],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆血壓檢驗結果用了下列 system，選對字典了嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"code\": {\n    \"coding\": [{ \"system\": \"http://hl7.org/fhir/sid/icd-10\", \"code\": \"8480-6\" }]\n  }\n}",
+        "options": [
+          "沒選對，8480-6 是 LOINC 的代碼格式，但 system 卻寫成 ICD-10 的網址",
+          "選對了",
+          "無法判斷",
+          "system 欄位不重要"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "FHIR 本身在代碼系統上扮演的角色最接近？",
+        "options": [
+          "自己發明一套全新的醫療代碼系統取代所有舊系統",
+          "提供欄位結構(如 CodeableConcept)，引用既有的國際編碼系統(如 ICD-10、LOINC)，而不重新發明字典",
+          "只允許使用英文文字描述，不使用任何代碼",
+          "強制規定全世界只能使用同一種語言的代碼"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "如果不確定某筆資料該用哪套編碼系統，最合理的做法是？",
+        "options": [
+          "自己發明一套代碼",
+          "查閱 FHIR 官方文件或該資源建議的 Terminology Binding，選擇業界慣用的標準編碼系統",
+          "隨便選一個看起來像的 system 網址",
+          "完全不填 code，只填 text 就好，不用考慮代碼"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
   },
   {
     "lessonId": "lesson-detective-01",
@@ -285,6 +655,54 @@
           "verificationStatus 是 confirmed，代表還沒確診",
           "code 欄位缺少 system，資料不合法",
           "沒有問題，這句話是對的"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "翻譯機看到這筆過敏史，顯示「病人目前對盤尼西林過敏」，這樣說對嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"inactive\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"confirmed\" }] },\n  \"code\": { \"text\": \"盤尼西林過敏\" }\n}",
+        "options": [
+          "對，verificationStatus 是 confirmed，所以現在確定過敏",
+          "不對，clinicalStatus 是 inactive，代表這個狀況目前不活躍/未發作，不能直接說「目前」對盤尼西林過敏",
+          "不對，因為 code 欄位缺少 system",
+          "對，這是正常組合"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆氣喘診斷少了哪個欄位，會讓翻譯機無法判斷病人現在還有沒有氣喘？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"confirmed\" }] },\n  \"code\": { \"text\": \"氣喘\" }\n}",
+        "options": [
+          "缺少 clinicalStatus，不知道現在是 active 還是 resolved",
+          "缺少 onsetDateTime",
+          "code 欄位格式錯誤",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆資料的 clinicalStatus 寫法哪裡不對？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"clinicalStatus\": \"active\",\n  \"code\": { \"text\": \"高血壓\" }\n}",
+        "options": [
+          "clinicalStatus 應該是一個包含 coding 陣列的物件，而不是單純的文字字串",
+          "高血壓不能設為 active",
+          "code 不該有 text",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆診斷 clinicalStatus 是 active，verificationStatus 應該搭配下列何者才合理？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"active\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"?\" }] },\n  \"code\": { \"text\": \"高血壓\" }\n}",
+        "options": [
+          "confirmed（已確診且目前活躍）",
+          "refuted（已排除，跟 active 矛盾）",
+          "entered-in-error（跟 active 矛盾）",
+          "以上皆合理，沒有限制"
         ],
         "correctAnswerIndex": 0
       }
@@ -309,6 +727,48 @@
           "該，只要有 code 欄位就該顯示"
         ],
         "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "氣喘診斷的 verificationStatus 是「unconfirmed」，這代表什麼？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"unconfirmed\" }] },\n  \"code\": { \"text\": \"氣喘\" }\n}",
+        "options": [
+          "尚未確認，還在評估中，跟 refuted（已查證排除）不同",
+          "已經確定是錯誤診斷",
+          "病人已經痊癒",
+          "跟 confirmed 意思相同"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "翻譯機把這筆資料顯示成「病人的用藥過敏史：無」，哪裡可能有誤？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"active\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"confirmed\" }] },\n  \"code\": { \"text\": \"盤尼西林過敏\" }\n}",
+        "options": [
+          "這筆資料其實是 active+confirmed 的過敏史，代表「有」過敏，不是「無」，翻譯機顯示錯誤",
+          "verificationStatus 寫錯了",
+          "code 欄位應該留空",
+          "沒有問題，顯示正確"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "以下哪一個 verificationStatus 的值，代表「醫師懷疑但還沒確定」？",
+        "options": ["confirmed", "provisional", "refuted", "entered-in-error"],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆糖尿病診斷的兩個狀態欄位，合不合理？",
+        "codeSnippet": "{\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"active\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"refuted\" }] }\n}",
+        "options": [
+          "不合理，refuted 代表已查證排除、病人沒有這個病，卻同時說 clinicalStatus 是 active（正在發生）",
+          "合理，這是常見組合",
+          "不合理，應該用 resolved 搭配 refuted",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -329,6 +789,53 @@
           "text 欄位不該用中文",
           "code 欄位不該有 I10 這種格式",
           "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆檢驗結果的 code，system 和 code 搭配對嗎？",
+        "codeSnippet": "{\n  \"code\": {\n    \"coding\": [{ \"system\": \"http://hl7.org/fhir/sid/icd-10\", \"code\": \"2345-7\" }],\n    \"text\": \"血糖\"\n  }\n}",
+        "options": [
+          "不對，2345-7 是 LOINC 的代碼格式，卻寫成 ICD-10 的 system",
+          "對，沒有問題",
+          "不對，text 不該用中文",
+          "不對，code 不該是數字加連字號"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "以下這筆藥物過敏紀錄的 coding，哪裡不合理？",
+        "codeSnippet": "{\n  \"code\": {\n    \"coding\": [{ \"system\": \"http://snomed.info/sct\", \"code\": \"高血壓\" }]\n  }\n}",
+        "options": [
+          "SNOMED CT 的 code 應該是數字代碼，不會直接寫中文病名",
+          "SNOMED CT 不能用於診斷",
+          "system 網址格式錯誤",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼 system 和 code 必須成對正確，不能只看 code 本身？",
+        "options": [
+          "因為不同字典裡可能有相同的代碼數字，但代表完全不同的意思",
+          "因為 system 只是給人看的註解，機器不會用",
+          "因為 code 欄位不能超過 10 個字",
+          "system 只是選填，可有可無"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆資料想表示「使用 LOINC 的 8480-6 代表收縮壓」，寫法對嗎？",
+        "codeSnippet": "{\n  \"code\": {\n    \"coding\": [{ \"system\": \"http://loinc.org\", \"code\": \"8480-6\", \"display\": \"Systolic blood pressure\" }]\n  }\n}",
+        "options": [
+          "對，system、code、display 三者一致且正確",
+          "不對，8480-6 應該是 ICD-10 代碼",
+          "不對，display 不該用英文",
+          "不對，缺少 system"
         ],
         "correctAnswerIndex": 0
       }
@@ -353,6 +860,53 @@
           "沒有問題"
         ],
         "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "假設今天是 2026-07-22，這筆資料的日期合理嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"onsetDateTime\": \"2020-01-15\",\n  \"recordedDate\": \"2019-12-01\"\n}",
+        "options": [
+          "不合理，recordedDate（記錄日期）比 onsetDateTime（發病日期）還早，代表病還沒發生就被記錄了",
+          "合理，沒有問題",
+          "不合理，日期格式錯誤",
+          "不合理，年份不能是 2020"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Encounter 的 period，時間邏輯合理嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Encounter\",\n  \"period\": { \"start\": \"2026-07-22T09:00:00+08:00\" }\n}",
+        "options": [
+          "合理但不完整，沒有 end 不代表有問題，可能就診仍在進行中",
+          "不合理，一定要有 end",
+          "不合理，時間格式錯誤",
+          "不合理，時區不該用 +08:00"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "病人的出生日期(birthDate)寫成以下這樣，哪裡不合理？（假設今天是 2026 年）",
+        "codeSnippet": "{\n  \"resourceType\": \"Patient\",\n  \"birthDate\": \"2030-01-01\"\n}",
+        "options": [
+          "出生日期是未來的日期，不可能發生",
+          "格式應該用民國年",
+          "birthDate 不該用連字號分隔",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "以下哪一種情況，onsetDateTime 早於 recordedDate 是完全合理的？",
+        "options": [
+          "病人幾年前就已經有這個症狀，但最近才來就診被記錄下來",
+          "絕對不合理，兩者必須同一天",
+          "只有慢性病才可以這樣",
+          "只有兒童病人才可以這樣"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -373,6 +927,54 @@
           "reference 不該用斜線分隔",
           "subject 欄位名稱寫錯了",
           "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆用藥紀錄(MedicationStatement)的 subject，指向對嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"MedicationStatement\",\n  \"subject\": { \"reference\": \"Encounter/998877\" }\n}",
+        "options": [
+          "不對，subject 應該指向 Patient，這裡卻指向 Encounter",
+          "對，沒有問題",
+          "不對，reference 格式應該用問號分隔",
+          "不對，MedicationStatement 不能有 subject"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Observation 的 subject 寫法哪裡有問題？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"subject\": \"Patient/137203956\"\n}",
+        "options": [
+          "subject 應該是一個包含 reference 欄位的物件，而不是直接寫字串",
+          "Patient 的 id 不該是數字",
+          "沒有問題",
+          "subject 不該存在"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "以下這筆 Condition 的 subject 正確嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"code\": { \"text\": \"高血壓\" }\n}",
+        "options": [
+          "正確，subject 指向 Patient，符合規則",
+          "不正確，應該指向 Practitioner",
+          "不正確，reference 格式錯誤",
+          "不正確，缺少 system"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Observation 的 subject 指向了另一筆 Observation，可能造成什麼問題？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"subject\": { \"reference\": \"Observation/555\" }\n}",
+        "options": [
+          "系統無法判斷這筆觀察值到底是關於哪個病人，因為 Observation 不是 subject 該指向的合法類型",
+          "沒有問題，這樣可以串接兩筆觀察值",
+          "只是格式建議，不影響資料正確性",
+          "這是 FHIR 標準做法"
         ],
         "correctAnswerIndex": 0
       }
@@ -397,6 +999,53 @@
           "沒有問題"
         ],
         "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆血壓資料如果程式直接假設「陣列第一筆是收縮壓」，可能會有什麼風險？",
+        "codeSnippet": "{\n  \"component\": [\n    { \"code\": { \"coding\": [{ \"code\": \"8462-4\" }] }, \"valueQuantity\": { \"value\": 78 } },\n    { \"code\": { \"coding\": [{ \"code\": \"8480-6\" }] }, \"valueQuantity\": { \"value\": 128 } }\n  ]\n}",
+        "options": [
+          "這裡舒張壓(8462-4)排在第一筆，若程式假設第一筆是收縮壓，會把數值讀反",
+          "沒有風險，順序永遠固定",
+          "component 不能是陣列",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "正確讀取這筆 component 資料應該怎麼做？",
+        "codeSnippet": "{\n  \"component\": [\n    { \"code\": { \"coding\": [{ \"code\": \"8480-6\" }] }, \"valueQuantity\": { \"value\": 118, \"unit\": \"mmHg\" } },\n    { \"code\": { \"coding\": [{ \"code\": \"8462-4\" }] }, \"valueQuantity\": { \"value\": 76, \"unit\": \"mmHg\" } }\n  ]\n}",
+        "options": [
+          "遍歷陣列，用每筆的 code.coding.code 去比對 8480-6(收縮壓)或 8462-4(舒張壓)，不假設順序",
+          "直接取第一筆當收縮壓、第二筆當舒張壓",
+          "用 valueQuantity.value 的大小判斷，數字大的是收縮壓",
+          "不需要判斷，兩個都顯示成同一個數值"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆血氧與心跳的 component，哪裡設計不合理？",
+        "codeSnippet": "{\n  \"component\": [\n    { \"code\": { \"coding\": [{ \"code\": \"8867-4\", \"display\": \"Heart rate\" }] }, \"valueQuantity\": { \"value\": 72 } }\n  ],\n  \"code\": { \"coding\": [{ \"code\": \"85354-9\", \"display\": \"Blood pressure panel\" }] }\n}",
+        "options": [
+          "外層 code 宣告這是「血壓組合」，但 component 裡裝的卻是心跳，兩者不一致",
+          "心跳不該用 component 記錄",
+          "沒有問題",
+          "valueQuantity 缺少 unit"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼 FHIR 要用 component 陣列搭配 code，而不是固定欄位名稱(如 systolic、diastolic)來存血壓？",
+        "options": [
+          "因為不同觀察組合（血壓、電解質組合等）的子項目數量與種類不同，用 code 比對比固定欄位更有彈性",
+          "因為固定欄位名稱在技術上做不到",
+          "純粹是歷史巧合，沒有設計理由",
+          "因為 component 比較節省儲存空間"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -417,6 +1066,53 @@
           "沒有 onsetDateTime",
           "code 沒有寫 system",
           "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Observation 記錄體溫，缺少了什麼會讓人無法判斷這個數值正不正常？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"status\": \"final\",\n  \"code\": { \"text\": \"體溫\" },\n  \"valueQuantity\": { \"value\": 39.5 }\n}",
+        "options": [
+          "valueQuantity 缺少 unit，39.5 可能是攝氏也可能是華氏，意義差很多",
+          "status 不該是 final",
+          "subject 格式錯誤",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆藥物過敏紀錄缺少了什麼，會讓人不確定這個過敏現在還算不算數？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"code\": { \"text\": \"盤尼西林過敏\" },\n  \"subject\": { \"reference\": \"Patient/137203956\" }\n}",
+        "options": [
+          "缺少 clinicalStatus 和 verificationStatus，不知道現在是否還有效、有沒有確診",
+          "缺少 onsetDateTime",
+          "code 不該用 text",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Encounter 缺少了哪個欄位，會讓人無法確定這次就診狀態？",
+        "codeSnippet": "{\n  \"resourceType\": \"Encounter\",\n  \"class\": { \"code\": \"AMB\" },\n  \"subject\": { \"reference\": \"Patient/137203956\" }\n}",
+        "options": [
+          "缺少 status（例如 in-progress、finished），不知道這次就診是否已結束",
+          "缺少 period",
+          "class 不該用 AMB",
+          "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼「格式合法」不等於「資訊完整」？",
+        "options": [
+          "因為 FHIR 只驗證欄位的資料型別是否正確，不會強制檢查資訊在臨床上是否足夠完整",
+          "因為 FHIR 伺服器會自動補上所有缺漏欄位",
+          "因為格式合法就代表資訊一定完整",
+          "這兩者本來就是同一件事"
         ],
         "correctAnswerIndex": 0
       }
@@ -441,6 +1137,53 @@
           "無法判斷"
         ],
         "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆糖尿病診斷的兩個欄位組合合理嗎？",
+        "codeSnippet": "{\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"inactive\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"refuted\" }] }\n}",
+        "options": [
+          "有點矛盾：refuted 代表病人根本沒有這個病，inactive 卻預設「這個病存在但目前不活躍」",
+          "完全合理，這是常見組合",
+          "不合理，inactive 應該搭配 confirmed",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Encounter 的資料，class 與 status 搭配合理嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Encounter\",\n  \"status\": \"planned\",\n  \"period\": { \"start\": \"2020-01-01T09:00:00+08:00\", \"end\": \"2020-01-01T09:30:00+08:00\" }\n}",
+        "options": [
+          "矛盾：status 是 planned（尚未開始），卻已經有 start 和 end 時間，代表已經結束了",
+          "完全合理",
+          "矛盾：planned 不能有 period",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆過敏紀錄的欄位組合，哪裡邏輯矛盾？",
+        "codeSnippet": "{\n  \"resourceType\": \"AllergyIntolerance\",\n  \"clinicalStatus\": { \"coding\": [{ \"code\": \"active\" }] },\n  \"verificationStatus\": { \"coding\": [{ \"code\": \"entered-in-error\" }] }\n}",
+        "options": [
+          "entered-in-error 代表這筆紀錄本身是登打錯誤、應忽略，卻同時標示 clinicalStatus 為 active，邏輯矛盾",
+          "完全合理",
+          "active 不能搭配 AllergyIntolerance",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "判斷兩個狀態欄位是否互斥時，最重要的原則是？",
+        "options": [
+          "要理解每個代碼背後真正的臨床意義，而不是只看欄位格式合不合法",
+          "只要兩個欄位都有值就一定合理",
+          "只要格式正確，內容矛盾也沒關係",
+          "兩個欄位互不相關，不用一起檢查"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -461,6 +1204,53 @@
           "時區寫錯了",
           "period 不該用 start/end",
           "沒有問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆用藥紀錄的時間，合理嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"MedicationStatement\",\n  \"effectivePeriod\": { \"start\": \"2026-05-01\", \"end\": \"2026-04-01\" }\n}",
+        "options": [
+          "不合理，end(結束日期)比 start(開始日期)還早",
+          "合理，沒有問題",
+          "不合理，日期格式應該用時間戳記",
+          "不合理，缺少時區"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Condition 的日期邏輯合理嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"onsetDateTime\": \"2024-01-01\",\n  \"abatementDateTime\": \"2023-01-01\"\n}",
+        "options": [
+          "不合理，abatement（痊癒/緩解時間）比 onset（發病時間）還早，代表病還沒開始就好了",
+          "合理",
+          "不合理，年份格式錯誤",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Encounter 的兩個時間戳記，哪裡不合理？（假設伺服器紀錄時間為 2026-07-22）",
+        "codeSnippet": "{\n  \"resourceType\": \"Encounter\",\n  \"period\": { \"start\": \"2026-07-22T09:00:00+08:00\" },\n  \"meta\": { \"lastUpdated\": \"2026-07-20T09:00:00+08:00\" }\n}",
+        "options": [
+          "lastUpdated（最後更新時間）比 period.start（就診開始時間）還早，代表系統在事情發生前就更新了這筆紀錄，不合常理",
+          "合理，沒有問題",
+          "不合理，缺少 end",
+          "不合理，時區寫法錯誤"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "檢查 FHIR 資料的時間欄位時，除了格式是否合法之外，還應該檢查什麼？",
+        "options": [
+          "時間先後順序是否符合現實世界的邏輯常識",
+          "只要是 ISO 8601 格式就一定沒問題",
+          "時區一定要是 UTC",
+          "不需要額外檢查，格式合法就代表資料正確"
         ],
         "correctAnswerIndex": 0
       }
@@ -485,6 +1275,53 @@
           "沒有問題"
         ],
         "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆用藥紀錄的 encounter 欄位，指向對嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"MedicationStatement\",\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"context\": { \"reference\": \"Patient/137203956\" }\n}",
+        "options": [
+          "不對，context（對應到 encounter 概念）應該指向 Encounter，這裡卻又指向 Patient",
+          "對，沒有問題",
+          "不對，subject 才是錯的",
+          "不對，兩個欄位重複了"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Condition 的 encounter 欄位格式，哪裡不對？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"encounter\": \"Encounter/998877\"\n}",
+        "options": [
+          "encounter 應該是包含 reference 欄位的物件，而不是直接寫成字串",
+          "Encounter 的 id 不該是數字",
+          "沒有問題",
+          "subject 才是錯的"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "以下這筆 Observation，subject 和 encounter 都指向對嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"encounter\": { \"reference\": \"Encounter/998877\" }\n}",
+        "options": [
+          "都對，subject 指向 Patient、encounter 指向 Encounter，符合各自欄位的規則",
+          "不對，兩者應該互換",
+          "不對，encounter 不該存在",
+          "不對，subject 應該指向 Encounter"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼 subject 和 encounter 要分開兩個欄位，不能只用一個通用的 reference 欄位？",
+        "options": [
+          "因為兩者代表不同的關聯意義：subject 是「這筆資料關於誰」，encounter 是「這筆資料發生在哪一次就診」，各自該指向的資源類型也不同",
+          "因為 FHIR 規定每筆資料都要有兩個 reference",
+          "純粹是命名習慣，沒有實質差異",
+          "因為 encounter 只是選填，subject 才是必要的"
+        ],
+        "correctAnswerIndex": 0
       }
     ]
   },
@@ -494,8 +1331,66 @@
     "moduleTitle": "Reference 積木串接",
     "title": "Reference 是什麼",
     "prerequisiteLessonId": "lesson-detective-10",
-    "content": "即將推出",
-    "questions": []
+    "content": "Reference 是 FHIR 資源之間互相「指向」對方的機制，讓不同資源可以像積木一樣串接起來，組成一份完整的病歷，而不是把所有資料塞進單一一個巨大的資源裡。\n\n一個 Reference 通常長這樣：{ \"reference\": \"Patient/137203956\" }，代表「這裡指向 Patient 資源，id 為 137203956」。之前在「找碴實戰」看到的 subject、encounter 欄位，其實都是 Reference 型別——它們各自被規定只能指向特定類型的資源（subject 通常指向 Patient，encounter 必須指向 Encounter），這就是為什麼「指錯資源類型」是找碴實戰裡最常見的錯誤模式。\n\nReference 讓 FHIR 可以用「多筆小資源＋互相參照」的方式描述複雜的醫療情境，而不是用一個包山包海的巨大 JSON 物件。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "Reference 欄位的主要用途是？",
+        "options": [
+          "記錄資源的建立時間",
+          "讓一筆資源指向另一筆資源，把多筆資源串接成完整病歷",
+          "儲存病人的密碼",
+          "記錄資源的版本號"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這個 Reference 的寫法哪裡不對？",
+        "codeSnippet": "{\n  \"subject\": \"Patient/137203956\"\n}",
+        "options": [
+          "reference 應該包在一個物件裡，格式為 { \"reference\": \"Patient/137203956\" }，而不是直接寫字串",
+          "Patient 的 id 不該是數字",
+          "沒有問題",
+          "subject 應該叫 reference"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼 FHIR 要用「多筆小資源＋Reference 互相參照」，而不是一個包含所有資料的巨大 JSON 物件？",
+        "options": [
+          "因為巨大物件在技術上做不到",
+          "因為每種資源可以獨立更新、獨立查詢、重複被多筆其他資源引用，彈性更高",
+          "純粹是歷史包袱",
+          "因為 Reference 比較節省網路頻寬，跟資料設計無關"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Observation 的 Reference 指向的資源類型正確嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"subject\": { \"reference\": \"Condition/887766\" }\n}",
+        "options": [
+          "不正確，subject 應該指向 Patient，這裡卻指向 Condition",
+          "正確，沒有問題",
+          "不正確，reference 格式錯誤",
+          "無法判斷"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "Reference 這個機制跟之前學過的哪個觀念關係最密切？",
+        "options": [
+          "identifier（現實世界的身分編號）",
+          "id（伺服器內部門牌號，Reference 通常就是指向某筆資源的 resourceType/id 組合）",
+          "CodeableConcept",
+          "陣列設計邏輯"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
   },
   {
     "lessonId": "lesson-12",
@@ -503,8 +1398,66 @@
     "moduleTitle": "Reference 積木串接",
     "title": "串接多筆 Reference 組成完整病歷",
     "prerequisiteLessonId": "lesson-11",
-    "content": "即將推出",
-    "questions": []
+    "content": "一次完整的看診情境，往往需要好幾筆資源互相參照才能拼出完整脈絡：Patient（病人是誰）→ Encounter（這次就診，用 subject 指向 Patient）→ Condition（這次診斷，用 subject 指向 Patient、用 encounter 指向這次 Encounter）→ Observation（這次量測的數值，同樣用 subject、encounter 兩個 Reference 串起來）。\n\n這種「積木串接」設計的好處是：任何一筆資源都可以獨立被查詢、獨立被其他系統引用，而不需要每次都把整個病歷完整複製一份。程式要重建一個病人的完整病歷時，通常需要先查到 Patient，再用 Patient 的 id 去搜尋所有 subject 指向這個 Patient 的 Encounter、Condition、Observation 等資源，才能拼出完整的圖像。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "要重建一位病人的完整病歷，程式通常需要怎麼做？",
+        "options": [
+          "只查詢一次 Patient 資源就足夠了，所有資料都會自動包含在裡面",
+          "先取得 Patient 的 id，再用這個 id 去搜尋所有 subject 指向這個 Patient 的其他資源(Encounter、Condition、Observation 等)",
+          "把所有資料都塞進 Patient 資源的一個大欄位裡",
+          "不需要串接，各筆資源互不相關"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這筆 Condition 想記錄「這次就診中診斷出高血壓」，Reference 串接完整嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"code\": { \"text\": \"高血壓\" },\n  \"subject\": { \"reference\": \"Patient/137203956\" }\n}",
+        "options": [
+          "不完整，缺少 encounter 欄位，無法得知這個診斷是哪一次就診中做出的",
+          "完整，沒有問題",
+          "不完整，缺少 identifier",
+          "不完整，缺少 onsetDateTime，這是唯一問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "「積木串接」設計最主要的好處是？",
+        "options": [
+          "每筆資源都可以獨立查詢、獨立更新、被多筆其他資源重複引用",
+          "檔案大小一定比較小",
+          "不需要考慮資源之間的關聯",
+          "可以完全省略 subject 欄位"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "find-the-error",
+        "question": "以下這組資源想串接病人、就診、診斷三筆資料，哪裡的 Reference 斷掉了？",
+        "codeSnippet": "{\n  \"resourceType\": \"Condition\",\n  \"subject\": { \"reference\": \"Patient/137203956\" },\n  \"encounter\": { \"reference\": \"Encounter/998877\" },\n  \"code\": { \"text\": \"氣喘\" }\n}",
+        "options": [
+          "沒有斷掉，subject 指向 Patient、encounter 指向 Encounter，串接完整",
+          "斷掉了，encounter 應該指向 Patient",
+          "斷掉了，subject 應該指向 Encounter",
+          "斷掉了，缺少 identifier"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "如果 Encounter 資源被刪除了，其他指向這筆 Encounter 的 Condition、Observation 會發生什麼？",
+        "options": [
+          "這些資源仍然存在，但它們的 encounter Reference 會變成指向一筆不存在的資源(broken reference)，程式查詢時需要處理這種情況",
+          "這些資源會自動一起被刪除",
+          "系統會自動幫忙修正 Reference",
+          "完全不會有任何影響"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
   },
   {
     "lessonId": "lesson-13",
@@ -512,8 +1465,64 @@
     "moduleTitle": "Micro-IG 概念",
     "title": "什麼是 Implementation Guide",
     "prerequisiteLessonId": "lesson-12",
-    "content": "即將推出",
-    "questions": []
+    "content": "FHIR 官方標準（base FHIR）刻意保持通用、彈性，幾乎所有欄位都是選填的，這樣才能適用全世界各種不同的醫療場景。但這也代表：光靠 base FHIR 本身，兩個系統之間不一定能真正互通——因為雙方可能對「哪些欄位一定要填」「用哪套代碼系統」有不同的預設習慣。\n\nImplementation Guide（IG，實作指引）就是用來解決這個問題：它是在 base FHIR 之上，針對特定國家、特定情境（例如台灣的醫療環境、某個特定的照護流程）額外制定的一份更嚴格的規範文件，明確規定「這個情境下，哪些欄位必須填」「該用哪套代碼系統」「數值範圍限制」等細節。有了 IG，同一個情境下的不同系統之間，才能真正做到互通，而不只是「格式上都符合 FHIR」但實際上各自解讀不同。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "為什麼只靠 base FHIR 標準，兩個系統不一定能真正互通？",
+        "options": [
+          "因為 base FHIR 幾乎所有欄位都是選填的，各系統可能有不同的填寫習慣與代碼選擇",
+          "因為 base FHIR 不允許使用 JSON",
+          "因為 base FHIR 只支援英文",
+          "因為 base FHIR 禁止使用 Reference"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "Implementation Guide (IG) 的主要功能是？",
+        "options": [
+          "完全取代 base FHIR 標準",
+          "在 base FHIR 之上，針對特定情境制定更嚴格、更具體的規範，確保同情境下的系統間能真正互通",
+          "只是用來裝飾文件的封面",
+          "規定所有醫院都要用同一套軟體"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "以下何者最可能是 IG 會明確規定，但 base FHIR 沒有強制規定的內容？",
+        "options": [
+          "resourceType 欄位是否存在",
+          "某個特定情境下，哪些欄位必須填、該用哪套代碼系統",
+          "JSON 的語法規則",
+          "HTTP 的請求方法有哪些"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "「兩個系統都符合 base FHIR 標準」是否保證彼此一定能正確互通？",
+        "options": [
+          "保證，只要符合 FHIR 格式就一定能互通",
+          "不保證，因為 base FHIR 的彈性可能讓雙方對選填欄位、代碼系統有不同解讀，仍需要 IG 等額外規範來確保語意一致",
+          "保證，因為 FHIR 禁止任何模糊地帶",
+          "無關，互通性與 base FHIR 完全無關"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "「Micro-IG」這個詞中的 Micro，最可能想強調什麼？",
+        "options": [
+          "一份規模較小、針對單一情境或單一資源的輕量級實作指引，而不是涵蓋整個國家醫療體系的龐大規範",
+          "只適用於顯微鏡下的醫學影像資料",
+          "代表這份指引完全沒有實際內容",
+          "代表這是官方 HL7 發布的國際標準"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
   },
   {
     "lessonId": "lesson-14",
@@ -521,8 +1530,64 @@
     "moduleTitle": "Micro-IG 概念",
     "title": "Micro-IG 實作入門",
     "prerequisiteLessonId": "lesson-13",
-    "content": "即將推出",
-    "questions": []
+    "content": "一份完整的正式 Implementation Guide 通常牽涉龐大的治理流程、審查機制，對個人專案或小型系統來說門檻很高。Micro-IG 是這個概念的輕量化版本：不追求正式發布、不需要完整的治理流程，而是針對你自己專案的特定需求，用簡單的文件（甚至只是一份 README 或一組範例 JSON＋文字說明）明確記錄「在我這個系統裡，這個資源的哪些欄位是必填的、用哪套代碼系統、有哪些額外的驗證規則」。\n\n這個學習網站本身其實就是一個 Micro-IG 的簡單實例：例如規定「關卡完成紀錄一定要用 Observation，code.coding.system 固定是 http://fhir-learn-app/lesson-codes」，這就是一種輕量的、針對自己系統需求的實作規範，只是沒有走正式的 HL7 發布流程而已。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "Micro-IG 與正式的 Implementation Guide 最大的差別是？",
+        "options": [
+          "Micro-IG 不需要完整的治理審查流程，用簡單文件記錄針對自己專案的規範即可，門檻較低",
+          "Micro-IG 的內容完全不能包含欄位規範",
+          "Micro-IG 只能用於教學，不能用於實際專案",
+          "兩者完全沒有差別"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "以下哪一項最適合用 Micro-IG 的方式記錄？",
+        "options": [
+          "整個國家的醫療資訊交換標準",
+          "你自己專案裡，規定某個資源的哪些欄位必填、該用哪套自訂代碼系統",
+          "FHIR 官方核心規格本身",
+          "與 Micro-IG 完全無關的內容"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "這個學習網站規定「關卡完成紀錄要用 Observation，code.coding.system 固定是 http://fhir-learn-app/lesson-codes」，這樣的規範屬於？",
+        "options": [
+          "正式發布的國際 HL7 標準",
+          "一種針對自己專案需求、輕量記錄的 Micro-IG 實例",
+          "跟 FHIR 完全無關的自訂協定",
+          "政府法規要求的強制規範"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼即使是個人或小型專案，也值得用 Micro-IG 的精神記錄自己的資料規範？",
+        "options": [
+          "讓未來合作的人或自己回頭維護時，能清楚知道系統裡各資源欄位的固定用法，而不是每次都要重新猜測",
+          "因為法律規定一定要有正式 IG 才能使用 FHIR",
+          "因為沒有 IG 就無法儲存 JSON 資料",
+          "完全沒有實際好處，只是形式"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "撰寫 Micro-IG 時，以下何者是合理的最小內容？",
+        "options": [
+          "一份完整的正式 HL7 治理文件與審查紀錄",
+          "簡單文件或 README，記錄關鍵資源必填欄位、固定使用的代碼系統與其他驗證規則",
+          "不需要任何文件，全部靠口頭傳承",
+          "只能用官方 IG 發布工具產生"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
   },
   {
     "lessonId": "lesson-15",
@@ -530,8 +1595,64 @@
     "moduleTitle": "進階延伸",
     "title": "FHIR 在台灣的應用現況",
     "prerequisiteLessonId": "lesson-14",
-    "content": "即將推出",
-    "questions": []
+    "content": "台灣近年積極推動醫療資訊的數位轉型與跨機構資料流通，FHIR 逐漸成為政府與醫療機構評估互通方案時的重要技術選項之一。健保署、部分醫學中心與新創團隊，都開始在檢驗報告交換、個人健康紀錄(PHR)等場景中評估或試行 FHIR 架構。\n\n不過台灣多數醫院的核心資訊系統歷史悠久，長期以 HL7 v2 為主要交換方式，要整套汰換成 FHIR 的成本與風險都很高。實務上更常見的做法是「新專案、新的對外資料交換管道優先採用 FHIR」，舊系統則透過轉接層（轉換 HL7 v2 與 FHIR 格式）逐步銜接，是一個漸進式而非一次到位的轉型過程。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "根據文章，台灣醫院導入 FHIR 比較常見的實務做法是？",
+        "options": [
+          "一次性把所有舊系統完全汰換成 FHIR",
+          "新專案、新的對外資料交換管道優先採用 FHIR，舊系統透過轉接層逐步銜接",
+          "完全不採用 FHIR，只用 HL7 v2",
+          "立法強制所有醫院同一天全面改用 FHIR"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "為什麼台灣多數醫院不容易一次性把核心系統全部換成 FHIR？",
+        "options": [
+          "因為核心資訊系統歷史悠久，長期以 HL7 v2 為主，整套汰換的成本與風險都很高",
+          "因為 FHIR 在法律上被禁止使用",
+          "因為 FHIR 只能用於健保申報",
+          "因為 FHIR 不支援中文"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "文章提到 FHIR 常被評估用於哪些場景？",
+        "options": [
+          "檢驗報告交換、個人健康紀錄(PHR)等跨機構資料流通場景",
+          "只用於醫院內部排班系統",
+          "只用於醫院的財務會計系統",
+          "完全不涉及病人資料"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "「轉接層」在文章的脈絡中，主要用途是？",
+        "options": [
+          "完全取代 FHIR 標準",
+          "在新導入的 FHIR 系統與既有的 HL7 v2 舊系統之間做格式轉換，讓兩者能逐步銜接",
+          "加密所有醫療資料",
+          "取代醫師的診斷工作"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "文章對台灣 FHIR 導入現況的描述，最貼近下列哪一種說法？",
+        "options": [
+          "漸進式轉型，新舊系統並存並逐步銜接，而非一次到位",
+          "台灣已經全面淘汰 HL7 v2，完全改用 FHIR",
+          "台灣完全沒有任何醫療機構評估或使用 FHIR",
+          "FHIR 在台灣只存在於學術研究，沒有任何實務評估"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
   },
   {
     "lessonId": "lesson-16",
@@ -539,7 +1660,63 @@
     "moduleTitle": "進階延伸",
     "title": "從初學者到實作者的下一步",
     "prerequisiteLessonId": "lesson-15",
-    "content": "即將推出",
-    "questions": []
+    "content": "完成這個學習網站的關卡之後，你已經掌握了 FHIR 最核心的概念：resourceType、id、identifier、陣列設計、CodeableConcept、Reference 串接，以及透過「找碴實戰」練習出的、對資料合理性的敏感度。這些是繼續深入 FHIR 世界的地基。\n\n下一步的建議方向：1) 實際申請一個公開測試伺服器帳號（例如 HAPI FHIR test server），練習自己寫程式 POST/GET 不同類型的資源；2) 閱讀官方 FHIR 規格文件（hl7.org/fhir），針對特定資源類型(如 Patient、Observation、MedicationRequest)深入了解每個欄位的完整定義；3) 嘗試找一個真實或模擬的臨床情境，練習自己設計一組串接多筆資源的完整病歷；4) 有餘力的話，可以研究看看台灣或其他國家是否有公開的 FHIR Implementation Guide，實際比較跟 base FHIR 之間的差異。",
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "根據文章，完成這個學習網站後，最建議的下一步練習是？",
+        "options": [
+          "立刻嘗試修改醫院正式生產環境的資料庫",
+          "申請公開測試伺服器帳號，實際練習自己寫程式 POST/GET 不同資源",
+          "不需要再做任何練習，已經完全足夠",
+          "直接去考國際認證考試"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "文章建議深入了解特定資源類型的完整欄位定義時，應該查閱哪個資源？",
+        "options": [
+          "官方 FHIR 規格文件(hl7.org/fhir)",
+          "任何一個非官方部落格文章即可",
+          "不需要查閱文件，憑直覺猜測即可",
+          "只需要看這個學習網站的辭典就足夠"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "「找碴實戰」這個模組主要訓練的能力是什麼？",
+        "options": [
+          "對 FHIR 資料合理性與邏輯一致性的敏感度",
+          "如何設計網頁介面",
+          "如何申報健保",
+          "如何操作 Excel"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "文章建議比較 base FHIR 與正式 Implementation Guide 差異時，可以參考什麼？",
+        "options": [
+          "台灣或其他國家公開發布的 FHIR Implementation Guide",
+          "任何與 FHIR 無關的通用軟體工程書籍",
+          "不需要參考任何資料，自己憑空想像即可",
+          "只能參考此學習網站內建的資料"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "整體而言，這個學習網站的設計理念最接近下列何者？",
+        "options": [
+          "不只教 FHIR 的抽象概念，同時讓學習者的測驗進度本身也真實存放在 FHIR 資源裡，邊學邊看到 FHIR 實際運作",
+          "純粹只是背誦名詞定義，跟實際 FHIR 系統運作無關",
+          "只教理論，完全不涉及任何實際的 API 操作",
+          "只是把 FHIR 規格文件原文複製貼上"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
   }
 ]

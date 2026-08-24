@@ -40,11 +40,15 @@ function lessonState(lesson) {
   return 'locked';
 }
 
-function stateIcon(state) {
-  return { completed: '★', unlocked: '▶', locked: '🔒', 'coming-soon': '⏳' }[state];
+const LOCK_ICON_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const DOOR_ICON_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="14.5" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
+
+function stateIconHTML(state) {
+  if (state === 'locked') return LOCK_ICON_SVG;
+  return { completed: '✓', unlocked: '▸', 'coming-soon': '⋯' }[state];
 }
 
-const PATH_POSITIONS = ['pos-center', 'pos-right', 'pos-center', 'pos-left'];
+const ZONE_COLORS = ['--zone-1', '--zone-2', '--zone-3', '--zone-4', '--zone-5', '--zone-6', '--zone-7'];
 
 function findCurrentLessonId() {
   const lesson = allLessons.find((l) => lessonState(l) === 'unlocked');
@@ -68,54 +72,62 @@ function renderMap() {
   const container = document.getElementById('lesson-groups');
   container.innerHTML = '';
 
-  let pathIndex = 0;
+  sortedGroups.forEach((group, groupIndex) => {
+    if (groupIndex > 0) {
+      const turn = document.createElement('div');
+      turn.className = 'route-turn';
+      turn.style.marginLeft = 'auto';
+      turn.style.marginRight = 'auto';
+      container.appendChild(turn);
+    }
 
-  sortedGroups.forEach((group) => {
     const groupEl = document.createElement('div');
     groupEl.className = 'module-group';
+    groupEl.style.setProperty('--zone', `var(${ZONE_COLORS[groupIndex % ZONE_COLORS.length]})`);
 
     const realLessons = group.lessons.filter((l) => !isPlaceholderLesson(l));
     const completedCount = realLessons.filter((l) => completedMap[l.lessonId]).length;
 
-    const banner = document.createElement('div');
-    banner.className = 'module-banner';
-    banner.innerHTML = `
-      <div class="banner-eyebrow">第 ${group.week} 週</div>
-      <div class="banner-title"></div>
-      <div class="banner-progress"></div>
+    const band = document.createElement('div');
+    band.className = 'zone-band';
+    band.innerHTML = `
+      <div>
+        <div class="zone-eyebrow">第 ${group.week} 週</div>
+        <div class="zone-title"></div>
+      </div>
+      <div class="zone-progress"></div>
     `;
-    banner.querySelector('.banner-title').textContent = group.moduleTitle;
-    banner.querySelector('.banner-progress').textContent =
-      realLessons.length ? `已完成 ${completedCount} / ${realLessons.length} 關` : '即將推出';
-    groupEl.appendChild(banner);
+    band.querySelector('.zone-title').textContent = group.moduleTitle;
+    band.querySelector('.zone-progress').textContent =
+      realLessons.length ? `${completedCount} / ${realLessons.length}` : '即將推出';
+    groupEl.appendChild(band);
 
-    const path = document.createElement('div');
-    path.className = 'lesson-path';
+    const route = document.createElement('div');
+    route.className = 'route';
 
     group.lessons.forEach((lesson) => {
       const state = lessonState(lesson);
-      const pos = PATH_POSITIONS[pathIndex % PATH_POSITIONS.length];
-      pathIndex++;
 
       const row = document.createElement('div');
-      row.className = `path-row ${pos}`;
+      row.className = 'checkpoint-row';
 
       const wrap = document.createElement('div');
-      wrap.className = 'path-node-wrap';
+      wrap.className = 'checkpoint-wrap';
 
       if (lesson.lessonId === currentLessonId) {
-        const bubble = document.createElement('div');
-        bubble.className = 'start-bubble';
-        bubble.textContent = '開始';
-        wrap.appendChild(bubble);
+        row.classList.add('has-here-tag');
+        const tag = document.createElement('div');
+        tag.className = 'here-tag';
+        tag.textContent = '你在這裡';
+        wrap.appendChild(tag);
       }
 
       const node = document.createElement('div');
-      node.className = `path-node ${state}`;
-      node.textContent = stateIcon(state);
+      node.className = `checkpoint ${state}`;
+      node.innerHTML = stateIconHTML(state);
 
       const label = document.createElement('div');
-      label.className = `path-node-label ${state}`;
+      label.className = `checkpoint-label ${state}`;
       label.textContent = lesson.title;
 
       if (state === 'unlocked' || state === 'completed') {
@@ -127,17 +139,17 @@ function renderMap() {
       wrap.appendChild(node);
       wrap.appendChild(label);
       row.appendChild(wrap);
-      path.appendChild(row);
+      route.appendChild(row);
     });
 
-    groupEl.appendChild(path);
+    groupEl.appendChild(route);
 
     if (realLessons.length) {
-      const chestRow = document.createElement('div');
-      chestRow.className = 'module-chest-row';
+      const exitRow = document.createElement('div');
+      exitRow.className = 'zone-exit-row';
       const moduleComplete = completedCount === realLessons.length;
-      chestRow.innerHTML = `<div class="module-chest ${moduleComplete ? 'unlocked' : ''}">${moduleComplete ? '🏆' : '🔒'}</div>`;
-      groupEl.appendChild(chestRow);
+      exitRow.innerHTML = `<div class="zone-exit ${moduleComplete ? 'unlocked' : ''}">${moduleComplete ? DOOR_ICON_SVG : LOCK_ICON_SVG}</div>`;
+      groupEl.appendChild(exitRow);
     }
 
     container.appendChild(groupEl);
@@ -168,14 +180,21 @@ function renderLessonView(lesson) {
   document.getElementById('lesson-content').textContent = lesson.content;
 
   document.getElementById('celebration-container').style.display = 'none';
-  document.getElementById('quiz-container').style.display = 'block';
+  document.getElementById('lesson-intro').style.display = 'block';
+  document.getElementById('quiz-container').style.display = 'none';
 
+  const startBtn = document.getElementById('start-quiz-btn');
   if (lesson.questions.length === 0) {
-    document.getElementById('quiz-container').innerHTML = '<div class="empty-state">這一關還沒有測驗題目。</div>';
-    return;
+    startBtn.style.display = 'none';
+  } else {
+    startBtn.style.display = 'inline-block';
+    startBtn.onclick = () => {
+      document.getElementById('lesson-intro').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      window.scrollTo(0, 0);
+      renderQuestion(0);
+    };
   }
-
-  renderQuestion(0);
 }
 
 function renderQuestion(index) {
@@ -183,6 +202,7 @@ function renderQuestion(index) {
   const q = currentLesson.questions[index];
   const total = currentLesson.questions.length;
 
+  window.scrollTo(0, 0);
   document.getElementById('question-progress').textContent = `第 ${index + 1} / ${total} 題`;
 
   const container = document.getElementById('question-container');
@@ -234,7 +254,7 @@ function handleAnswer(optIndex, optList, block) {
 
   const text = document.createElement('div');
   text.className = 'feedback-text';
-  text.textContent = isCorrect ? '✅ 答對了！' : '❌ 答錯了，再試一次';
+  text.textContent = isCorrect ? '答對了！' : '答錯了，再試一次';
   banner.appendChild(text);
 
   const btn = document.createElement('button');
@@ -266,8 +286,8 @@ function showCelebration() {
 
   el.innerHTML = `
     <div class="celebration-box">
-      <div class="celebration-emoji">🎉</div>
-      <div class="celebration-title">恭喜完成本關！</div>
+      <div class="cleared-stamp">CLEARED</div>
+      <div class="celebration-title">檢查點通過</div>
       <div class="celebration-subtitle">一次就答對 ${firstTryCorrect} / ${total} 題（${score}%）</div>
       <button class="primary-btn" id="celebration-ok-btn">OK</button>
     </div>
@@ -325,8 +345,24 @@ async function endSession() {
   }
 }
 
+function setupCodeChip() {
+  const chip = document.getElementById('header-code-chip');
+  if (!chip) return;
+  chip.textContent = session.userCode;
+  chip.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(session.userCode);
+      chip.classList.add('copied');
+      setTimeout(() => chip.classList.remove('copied'), 1500);
+    } catch {
+      /* clipboard unavailable — the code is already visible in the chip */
+    }
+  });
+}
+
 async function init() {
   try {
+    setupCodeChip();
     allLessons = await loadLessons();
     completedMap = await loadCompletedLessons(session.patientId);
 

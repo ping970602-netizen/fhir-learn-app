@@ -4,16 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FHIR 漸進式學習 — 關卡地圖</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
+<!-- see .impeccable/direction-contract.txt (also inlined verbatim in index.html) for the full THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/FINISH contract -->
 
 <header class="top-bar">
   <a class="brand" href="lessons.html">FHIR 漸進式學習</a>
-  <nav>
-    <a href="glossary.html">辭典</a>
-    <a href="http://localhost:8124/index.html">進度查詢</a>
-  </nav>
+  <div class="header-right">
+    <button class="code-chip" id="header-code-chip" title="點擊複製學習代碼"></button>
+    <nav>
+      <a href="glossary.html">辭典</a>
+      <a href="http://localhost:8124/index.html">進度查詢</a>
+    </nav>
+  </div>
 </header>
 
 <main class="page">
@@ -28,12 +32,15 @@
   </section>
 
   <section id="lesson-view" style="display:none;">
-    <a href="lessons.html" class="secondary-btn" style="display:inline-block; margin-bottom:16px; text-decoration:none;">← 回到關卡地圖</a>
-    <div class="lesson-eyebrow" id="lesson-module-title"></div>
-    <h1 id="lesson-title"></h1>
-    <div class="lesson-content" id="lesson-content"></div>
+    <div id="lesson-intro">
+      <a href="lessons.html" class="secondary-btn" style="margin-bottom:16px;">← 回到關卡地圖</a>
+      <div class="lesson-eyebrow" id="lesson-module-title"></div>
+      <h1 id="lesson-title"></h1>
+      <div class="lesson-content" id="lesson-content"></div>
+      <button class="primary-btn" id="start-quiz-btn">開始測驗 →</button>
+    </div>
 
-    <div id="quiz-container">
+    <div id="quiz-container" style="display:none;">
       <div class="question-progress" id="question-progress"></div>
       <div id="question-container"></div>
     </div>
@@ -44,8 +51,8 @@
   <div class="status-msg" id="status-msg"></div>
 </main>
 
-<script src="js/fhir-api.js?v=4"></script>
-<script src="js/session.js?v=4"></script>
-<script src="js/lessons.js?v=4"></script>
+<script src="js/fhir-api.js?v=10"></script>
+<script src="js/session.js?v=10"></script>
+<script src="js/lessons.js?v=10"></script>
 </body>
 </html>

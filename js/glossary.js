@@ -9,9 +9,19 @@ let allLessons = [];
 let completedLessonIds = new Set();
 const openState = {};
 
+const ZONE_COLORS = ['--zone-1', '--zone-2', '--zone-3', '--zone-4', '--zone-5', '--zone-6', '--zone-7'];
+
 function lessonTitleById(lessonId) {
   const lesson = allLessons.find((l) => l.lessonId === lessonId);
   return lesson ? lesson.title : lessonId;
+}
+
+function zoneColorForLessonId(lessonId) {
+  const weeks = [...new Set(allLessons.map((l) => l.week))].sort((a, b) => a - b);
+  const lesson = allLessons.find((l) => l.lessonId === lessonId);
+  if (!lesson) return null;
+  const index = weeks.indexOf(lesson.week);
+  return `var(${ZONE_COLORS[index % ZONE_COLORS.length]})`;
 }
 
 async function loadCompletedLessonIds(patientId) {
@@ -66,6 +76,10 @@ function renderList(filterText) {
     const unlocked = isTermUnlocked(term);
     const item = document.createElement('div');
     item.className = `glossary-item ${unlocked ? '' : 'locked'}`;
+    if (unlocked) {
+      const zoneColor = zoneColorForLessonId(term.unlockedByLessonId[0]);
+      if (zoneColor) item.style.borderLeftColor = zoneColor;
+    }
 
     const titleEl = document.createElement('div');
     titleEl.className = 'term';
