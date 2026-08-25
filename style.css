@@ -693,6 +693,12 @@ p.subtitle { color: var(--ink-soft); margin: 0 0 22px; }
   100% { transform: rotate(-8deg) scale(1); opacity: 1; }
 }
 
+/* ---------- 前測跳關：PLACED 印章（沿用 CLEARED 結構，改琥珀色以區隔「跳過」與「真的上完課」） ---------- */
+.placed-stamp {
+  border-color: var(--signal-deep);
+  color: var(--signal-deep);
+}
+
 .celebration-title {
   font-size: 1.32rem;
   font-weight: 800;
@@ -753,6 +759,12 @@ p.subtitle { color: var(--ink-soft); margin: 0 0 22px; }
 
 .completed-list li span:last-child {
   font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.completed-list li span:last-child.skip-badge {
+  color: var(--locked);
+  font-style: italic;
   font-weight: 700;
 }
 

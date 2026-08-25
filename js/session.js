@@ -37,15 +37,22 @@ function redirectToEntryIfNoSession() {
 // 立刻跳轉查詢時因索引還沒跟上而顯示「未完成」。
 const LOCAL_COMPLETIONS_KEY = 'fhirLearnLocalCompletions';
 
+// 用 patientId 區分快取，避免同一分頁換過不同學習代碼／身分時，
+// 舊身分的完成紀錄透過 mergeLocalCompletions() 污染新身分的解鎖狀態。
+function getLocalCompletionsKey() {
+  const patientId = sessionStorage.getItem(SESSION_KEYS.patientId);
+  return `${LOCAL_COMPLETIONS_KEY}_${patientId || 'unknown'}`;
+}
+
 function saveLocalCompletion(lessonId, score) {
   const map = getLocalCompletions();
   map[lessonId] = { score, effectiveDateTime: new Date().toISOString() };
-  sessionStorage.setItem(LOCAL_COMPLETIONS_KEY, JSON.stringify(map));
+  sessionStorage.setItem(getLocalCompletionsKey(), JSON.stringify(map));
 }
 
 function getLocalCompletions() {
   try {
-    return JSON.parse(sessionStorage.getItem(LOCAL_COMPLETIONS_KEY) || '{}');
+    return JSON.parse(sessionStorage.getItem(getLocalCompletionsKey()) || '{}');
   } catch {
     return {};
   }

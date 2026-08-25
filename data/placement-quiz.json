@@ -1,0 +1,178 @@
+[
+  {
+    "blockId": "block-1",
+    "moduleTitle": "地基觀念",
+    "skipsLessonIds": [
+      { "lessonId": "lesson-01", "title": "什麼是 EMR/EHR" },
+      { "lessonId": "lesson-02", "title": "Interoperability（互通性）這個核心問題" },
+      { "lessonId": "lesson-03", "title": "HL7 是什麼、FHIR 在標準演進中的位置" },
+      { "lessonId": "lesson-04", "title": "FHIR 為什麼採用 JSON + REST API" }
+    ],
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "病人轉診到另一家醫院，新醫院的醫師卻完全看不到他在原醫院做過的檢查報告，必須重新安排一次。這個現象最根本反映了什麼問題？",
+        "options": [
+          "醫療資訊系統之間缺乏互通性（interoperability），資料無法跨機構交換",
+          "病人忘記帶健保卡",
+          "新醫院的醫師比較資淺",
+          "健保不給付重複檢查的費用"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "下列何者最貼近「互通性（Interoperability）」在醫療資訊系統中的意涵？",
+        "options": [
+          "讓醫院的電腦跑得更快",
+          "讓不同系統之間能夠正確交換資料，且雙方都能正確解讀資料的意義，而不只是把檔案傳過去",
+          "讓所有醫院使用同一台伺服器",
+          "讓病人可以自己修改病歷內容"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "FHIR 這套標準是由哪個組織制定並維護的？",
+        "options": ["WHO 世界衛生組織", "HL7 International", "台灣衛福部", "ISO 國際標準組織"],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "相較於舊版 HL7 v2 那種自訂格式的訊息，FHIR 選擇用 JSON 搭配 REST API，最主要的理由是？",
+        "options": [
+          "JSON 檔案比較小，可以省儲存空間",
+          "REST API 是收費機制，對廠商比較好賺",
+          "讓一般網頁／App 開發者能用業界既有熟悉的技術直接串接，降低系統整合的技術門檻",
+          "JSON 格式比較不會被駭客攻擊"
+        ],
+        "correctAnswerIndex": 2
+      },
+      {
+        "type": "find-the-error",
+        "question": "這段用來「新增」一筆病患資料的操作，哪裡不對？",
+        "codeSnippet": "// 想要新增一筆病患資料到伺服器\nGET https://example.org/fhir/Patient\nContent-Type: application/fhir+json\n\n{ \"resourceType\": \"Patient\", \"name\": [{ \"text\": \"王小明\" }] }",
+        "options": [
+          "新增資料應該用 POST，不是 GET —— GET 通常只用來查詢，不會帶著要寫入的資料送出",
+          "resourceType 應該寫成小寫 patient",
+          "Content-Type 應該換成 text/plain",
+          "這樣寫完全正確"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  },
+  {
+    "blockId": "block-2",
+    "moduleTitle": "Resource 基礎",
+    "skipsLessonIds": [
+      { "lessonId": "lesson-05", "title": "resourceType 是什麼，程式怎麼靠它判斷資料種類" },
+      { "lessonId": "lesson-06", "title": "id 是什麼（伺服器內部門牌號）" },
+      { "lessonId": "lesson-07", "title": "identifier 是什麼、跟 id 的差別" },
+      { "lessonId": "lesson-08", "title": "FHIR 陣列設計的邏輯" }
+    ],
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "FHIR 資源（resource）裡的 resourceType 欄位，主要的作用是？",
+        "options": [
+          "告訴程式／伺服器這筆資料屬於哪一種資源（例如 Patient、Observation），決定要用什麼規則解析裡面的欄位",
+          "只是給人看的註解，程式不會用到",
+          "記錄這筆資料是誰建立的",
+          "決定這筆資料的存取權限"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "FHIR 資源的 id 欄位，最準確的說法是？",
+        "options": [
+          "病人的身分證字號",
+          "這筆資源在「這一台伺服器上」的唯一識別碼，換一台伺服器就可能不是同一個值",
+          "病歷號碼",
+          "建立這筆資料的醫師代號"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "identifier 與 id 最主要的差別是？",
+        "options": [
+          "沒有差別，兩者是同一個東西",
+          "identifier 是外部世界（如醫院、健保系統）賦予的編號，可能同時存在多組；id 則是伺服器內部的唯一值",
+          "id 可以有很多組，identifier 只能有一組",
+          "identifier 只給醫師看，id 只給病人看"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這段 Patient 資源的寫法哪裡有問題？",
+        "codeSnippet": "{\n  \"resourceType\": \"Patient\",\n  \"name\": \"王小明\",\n  \"telecom\": \"0912345678\"\n}",
+        "options": [
+          "name 跟 telecom 應該是陣列（array），例如 name: [{ \"text\": \"王小明\" }]，因為一個人可能有多個名字／多種聯絡方式",
+          "resourceType 拼錯了",
+          "病患資料不能有 telecom 欄位",
+          "完全沒問題"
+        ],
+        "correctAnswerIndex": 0
+      },
+      {
+        "type": "single-choice",
+        "question": "FHIR 很多欄位（如 name、identifier、telecom）常被設計成陣列，最主要的原因是？",
+        "options": [
+          "純粹是程式語言的限制，不得不這樣寫",
+          "真實世界裡一個人可能同時有多個名字、多組識別碼、多種聯絡方式，陣列才能完整表達這種「可能不只一個」的狀況",
+          "陣列比較省儲存空間",
+          "為了讓資料看起來比較複雜"
+        ],
+        "correctAnswerIndex": 1
+      }
+    ]
+  },
+  {
+    "blockId": "block-3",
+    "moduleTitle": "CodeableConcept",
+    "skipsLessonIds": [
+      { "lessonId": "lesson-09", "title": "CodeableConcept 是什麼" },
+      { "lessonId": "lesson-10", "title": "選對代碼系統" }
+    ],
+    "questions": [
+      {
+        "type": "single-choice",
+        "question": "CodeableConcept 這個結構主要用來做什麼？",
+        "options": [
+          "只用來記錄病人的身分證字號",
+          "同時記錄「機器看得懂的標準代碼」與「人看得懂的文字描述」，讓同一個醫療概念可以被精準比對，也能被人讀懂",
+          "純粹是用來加密資料的欄位",
+          "只在 Patient 資源裡才會出現"
+        ],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "檢驗檢查項目（例如某項血液檢驗指標本身）最常使用下列哪一套國際代碼系統來表達？",
+        "options": ["ICD-10", "LOINC", "ATC", "DICOM"],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "single-choice",
+        "question": "診斷資料（例如高血壓、糖尿病這個診斷本身）最常使用下列哪一套（或哪兩套）編碼系統？",
+        "options": ["LOINC", "ICD-10 或 SNOMED CT", "ATC", "DICOM"],
+        "correctAnswerIndex": 1
+      },
+      {
+        "type": "find-the-error",
+        "question": "這是一筆「空腹血糖」檢驗結果的 code 欄位，選對字典了嗎？",
+        "codeSnippet": "{\n  \"resourceType\": \"Observation\",\n  \"code\": {\n    \"coding\": [{ \"system\": \"http://www.whocc.no/atc\", \"code\": \"1558-6\" }]\n  }\n}",
+        "options": [
+          "沒有，1558-6 是檢驗項目常用的 LOINC 代碼格式，但 system 卻指向藥品代碼系統 ATC，字典跟代碼的意義對不起來",
+          "選對了，這樣寫沒問題",
+          "無法判斷，缺少足夠資訊",
+          "system 欄位其實不重要，可以隨便填"
+        ],
+        "correctAnswerIndex": 0
+      }
+    ]
+  }
+]

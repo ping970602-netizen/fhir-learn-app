@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FHIR 漸進式學習 — 開始學習</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <!--
@@ -24,7 +24,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <h1>歡迎來到 FHIR 學習網</h1>
   <p class="subtitle">用漸進式關卡，一步步學會醫療資料互通標準 FHIR。</p>
 
-  <div class="card">
+  <div class="card" id="entry-card">
     <div class="entry-form" id="entry-form">
       <label for="nickname">請輸入暱稱（不需要真實姓名）</label>
       <input type="text" id="nickname" placeholder="例如：小明" maxlength="30">
@@ -37,10 +37,33 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="code" id="user-code-text"></div>
       <button class="secondary-btn" id="copy-btn">複製代碼</button>
       <div class="status-msg">之後可用這組代碼在「進度查詢」頁面查看學習紀錄，或回到這頁用代碼繼續學習。</div>
-      <div style="margin-top:16px;">
-        <button class="primary-btn" id="continue-btn">進入關卡地圖 →</button>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+        <button class="primary-btn" id="start-placement-btn">看看能不能跳過幾關</button>
+        <button class="secondary-btn" id="skip-placement-btn">跳過前測，從頭開始學</button>
       </div>
     </div>
+  </div>
+
+  <div class="card" id="placement-view" style="display:none;">
+    <div id="placement-intro">
+      <div class="lesson-eyebrow">前測</div>
+      <h1 style="margin-top:0;">要不要先測一下？</h1>
+      <p class="subtitle">依序測「地基觀念」「Resource 基礎」「CodeableConcept」三個模組。每個模組的題目全對才能跳過該模組，只要有一題答錯，前測就會停在那裡，直接從還沒過的模組開始正常上課。</p>
+      <button class="primary-btn" id="begin-placement-btn">開始前測</button>
+      <div style="margin-top:12px;">
+        <a href="lessons.html" class="secondary-btn" style="display:inline-block;">算了，直接開始學習</a>
+      </div>
+    </div>
+
+    <div id="placement-quiz" style="display:none;">
+      <div class="lesson-eyebrow" id="placement-block-eyebrow"></div>
+      <div class="question-progress" id="placement-question-progress"></div>
+      <div id="placement-question-container"></div>
+    </div>
+
+    <div id="placement-block-result" style="display:none;"></div>
+
+    <div id="placement-result" style="display:none;"></div>
   </div>
 
   <div class="card" id="resume-card" style="margin-top:16px;">
@@ -54,8 +77,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </div>
 </main>
 
-<script src="js/fhir-api.js?v=10"></script>
-<script src="js/session.js?v=10"></script>
-<script src="js/index.js?v=10"></script>
+<script src="js/fhir-api.js?v=11"></script>
+<script src="js/session.js?v=11"></script>
+<script src="js/index.js?v=11"></script>
+<script src="js/placement.js?v=11"></script>
 </body>
 </html>

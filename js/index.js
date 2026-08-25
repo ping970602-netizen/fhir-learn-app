@@ -92,8 +92,13 @@ document.getElementById('copy-btn').addEventListener('click', async () => {
   }
 });
 
-document.getElementById('continue-btn').addEventListener('click', () => {
+document.getElementById('skip-placement-btn').addEventListener('click', () => {
   window.location.href = 'lessons.html';
+});
+
+document.getElementById('start-placement-btn').addEventListener('click', () => {
+  document.getElementById('entry-card').style.display = 'none';
+  startPlacement();
 });
 
 function setResumeStatus(msg, isError = false) {
